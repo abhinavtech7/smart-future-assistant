@@ -1,0 +1,811 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Smart Education | SMART FUTURE ASSISTANT</title>
+
+    <meta name="description" content="Discover a smarter way to learn with SMART FUTURE ASSISTANT. Explore educational notes, chapter-wise learning resources and interactive practice questions.">
+
+    <meta name="keywords" content="smart education, study notes, learning, practice questions, education assistant">
+
+    <meta name="author" content="Abhinav">
+    <meta name="robots" content="index, follow">
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        :root {
+            --edu-green: #10b981;
+            --edu-blue: #2563eb;
+            --edu-dark: #10243b;
+            --edu-light: #f0fdf9;
+            --edu-muted: #64748b;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Inter, Arial, sans-serif;
+        }
+
+        .edu-page {
+            width: 100%;
+            overflow: hidden;
+        }
+
+        .edu-hero {
+            position: relative;
+            padding: 90px 7%;
+            text-align: center;
+            background:
+                radial-gradient(circle at 15% 20%, #10b98130, transparent 30%),
+                radial-gradient(circle at 85% 70%, #2563eb35, transparent 35%),
+                linear-gradient(135deg, #071b2d, #102d4b, #063b48);
+            color: white;
+        }
+
+        .edu-hero::before {
+            content: "";
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            border: 1px solid #ffffff18;
+            border-radius: 50%;
+            top: -140px;
+            right: -80px;
+        }
+
+        .edu-hero-content {
+            position: relative;
+            max-width: 850px;
+            margin: auto;
+        }
+
+        .edu-tag {
+            display: inline-block;
+            padding: 10px 19px;
+            border: 1px solid #ffffff35;
+            border-radius: 30px;
+            background: #ffffff12;
+            color: #6ee7b7;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .edu-hero h1 {
+            margin: 25px 0 12px;
+            font-size: clamp(36px, 6vw, 65px);
+            font-weight: 900;
+            line-height: 1.1;
+        }
+
+        .edu-hero h1 span {
+            background: linear-gradient(90deg, #34d399, #60a5fa);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .edu-hero h2 {
+            font-size: clamp(19px, 3vw, 27px);
+            color: #dbeafe;
+            font-weight: 600;
+        }
+
+        .edu-hero p {
+            max-width: 650px;
+            margin: 20px auto;
+            color: #cbd5e1;
+            line-height: 1.8;
+            font-size: 16px;
+        }
+
+        .edu-robot {
+            width: 100px;
+            height: 100px;
+            display: grid;
+            place-items: center;
+            margin: auto;
+            border-radius: 28px;
+            background: linear-gradient(135deg, #10b981, #2563eb);
+            font-size: 52px;
+            box-shadow: 0 15px 45px #10b98135;
+            transform: rotate(-5deg);
+        }
+
+        .edu-creator {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 10px 20px;
+            border-radius: 30px;
+            background: #ffffff12;
+            color: #d1fae5;
+            font-size: 14px;
+        }
+
+        .edu-content {
+            max-width: 1250px;
+            margin: auto;
+            padding: 65px 6%;
+        }
+
+        .edu-heading {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .edu-heading small {
+            color: var(--edu-green);
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .edu-heading h2 {
+            margin: 12px 0;
+            font-size: clamp(27px, 4vw, 39px);
+            color: var(--edu-dark);
+        }
+
+        .edu-heading p {
+            color: var(--edu-muted);
+            line-height: 1.7;
+        }
+
+        .edu-selection {
+            padding: 35px;
+            border-radius: 25px;
+            background: linear-gradient(145deg, #ffffff, #f0fdf9);
+            border: 1px solid #dbeafe;
+            box-shadow: 0 18px 55px #0f172a0b;
+        }
+
+        .edu-selection-title {
+            margin-bottom: 28px;
+        }
+
+        .edu-selection-title h2 {
+            color: var(--edu-dark);
+            font-size: 25px;
+        }
+
+        .edu-selection-title p {
+            color: var(--edu-muted);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 22px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .form-group label {
+            font-size: 14px;
+            font-weight: 800;
+            color: #1e3a5f;
+        }
+
+        .form-group select {
+            width: 100%;
+            min-height: 52px;
+            padding: 12px 15px;
+            border: 1px solid #cbd5e1;
+            border-radius: 12px;
+            background: white;
+            color: #1e293b;
+            font-size: 15px;
+            outline: none;
+            transition: 0.25s;
+        }
+
+        .form-group select:focus {
+            border-color: var(--edu-green);
+            box-shadow: 0 0 0 3px #10b98120;
+        }
+
+        #notesContainer {
+            margin-top: 30px;
+            padding: 25px;
+            border-radius: 18px;
+            background: white;
+            border: 1px solid #e2e8f0;
+            min-height: 130px;
+        }
+
+        #notesContainer h3 {
+            color: #0f766e;
+        }
+
+        #notesContainer p {
+            color: var(--edu-muted);
+            line-height: 1.7;
+        }
+
+        .practice-section {
+            margin: 25px 0;
+            padding: 25px;
+            border-radius: 18px;
+            background: linear-gradient(135deg, #effcf7, #eff6ff);
+        }
+
+        .practice-heading h2 {
+            color: #12334d;
+        }
+
+        .practice-heading p {
+            color: #64748b;
+        }
+
+        .practice-categories {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 20px 0;
+        }
+
+        .practice-categories button {
+            padding: 11px 17px;
+            border: 1px solid #dbeafe;
+            border-radius: 10px;
+            background: white;
+            color: #164e63;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.25s;
+        }
+
+        .practice-categories button:hover {
+            background: #0f9f83;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        #allPracticeQuestions {
+            color: #334155;
+            line-height: 1.7;
+        }
+
+        .edu-features {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .edu-feature {
+            padding: 27px 22px;
+            border: 1px solid #e2e8f0;
+            border-radius: 20px;
+            background: white;
+            transition: 0.3s;
+            box-shadow: 0 12px 35px #0f172a08;
+        }
+
+        .edu-feature:hover {
+            transform: translateY(-7px);
+            border-color: #6ee7b7;
+            box-shadow: 0 18px 40px #0f172a12;
+        }
+
+        .edu-feature-icon {
+            width: 55px;
+            height: 55px;
+            display: grid;
+            place-items: center;
+            border-radius: 16px;
+            background: linear-gradient(135deg, #d1fae5, #dbeafe);
+            font-size: 27px;
+        }
+
+        .edu-feature h3 {
+            color: #102a43;
+            margin-top: 20px;
+        }
+
+        .edu-feature p {
+            color: #64748b;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .edu-about {
+            padding: 45px;
+            border-radius: 25px;
+            text-align: center;
+            background: linear-gradient(120deg, #0f766e, #1d4ed8);
+            color: white;
+        }
+
+        .edu-about h2 {
+            font-size: 30px;
+        }
+
+        .edu-about p {
+            max-width: 800px;
+            margin: 20px auto;
+            color: #e0f2fe;
+            line-height: 1.9;
+        }
+
+        .edu-about h3 {
+            color: #a7f3d0;
+            font-size: 18px;
+        }
+
+        .edu-footer {
+            padding: 45px 6% 25px;
+            background: #071b2d;
+            color: white;
+            text-align: center;
+        }
+
+        .edu-footer-grid {
+            max-width: 1000px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .edu-footer-item span {
+            font-size: 28px;
+        }
+
+        .edu-footer-item p {
+            color: #cbd5e1;
+            line-height: 1.6;
+        }
+
+        .edu-footer-item strong {
+            color: #6ee7b7;
+        }
+
+        .edu-footer-message {
+            margin: 35px 0 20px;
+            color: #6ee7b7;
+            font-weight: 700;
+        }
+
+        .footer-copyright {
+            padding-top: 20px;
+            border-top: 1px solid #ffffff20;
+            color: #94a3b8;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        @media (max-width: 850px) {
+            .edu-features {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 600px) {
+            .edu-hero {
+                padding: 65px 6%;
+            }
+
+            .edu-content {
+                padding: 45px 5%;
+            }
+
+            .edu-selection {
+                padding: 20px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .edu-features {
+                grid-template-columns: 1fr;
+            }
+
+            .edu-about {
+                padding: 30px 20px;
+            }
+
+            .edu-footer-grid {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+
+            .practice-categories button {
+                flex: 1 1 40%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="edu-page">
+
+        <!-- MAIN HEADER -->
+
+        <header class="main-header">
+
+            <a href="index.html" class="logo-area">
+
+                <div class="logo-earth">🌍</div>
+
+                <div class="logo-text">
+                    <h1>SMART <span>FUTURE</span></h1>
+                    <p>AI Powered Learning Experience</p>
+                </div>
+
+            </a>
+
+            <nav class="main-nav">
+
+                <a href="index.html">🏠 Home</a>
+                <a href="education.html" class="active">📘 Education</a>
+                <a href="eco.html">🌱 Eco Assistant</a>
+                <a href="calculator.html">🧮 Calculator</a>
+
+                <div class="more-menu">
+
+                    <button class="more-button" type="button">
+                        ▦ More ⌄
+                    </button>
+
+                    <div class="more-dropdown">
+                        <a href="language.html">🌐 Language World</a>
+                        <a href="career.html">🎯 Career Guide</a>
+                        <a href="planner.html">📅 Daily Planner</a>
+                        <a href="knowledge.html">💡 Knowledge Hub</a>
+                        <a href="innovation.html">🚀 Innovation Zone</a>
+                    </div>
+
+                </div>
+
+            </nav>
+
+            <div class="header-actions">
+
+                <select class="language-menu" aria-label="Website language">
+                    <option value="en">🌐 EN</option>
+                    <option value="hi">🌐 HI</option>
+                </select>
+
+                <button id="themeToggle" class="theme-button"
+                    type="button" aria-label="Toggle theme">
+                    ☀️ 🌙
+                </button>
+
+                <a href="signin.html" class="profile-button"
+                    aria-label="Sign in">👤</a>
+
+            </div>
+
+        </header>
+
+
+        <!-- HERO -->
+
+        <section class="edu-hero">
+
+            <div class="edu-hero-content">
+
+                <div class="edu-robot">🤖</div>
+
+                <div class="edu-tag">
+                    THE FUTURE OF LEARNING
+                </div>
+
+                <h1>
+                    Learn Smarter.
+                    <span>Grow Faster.</span>
+                </h1>
+
+                <h2>Your Personal Smart Education Space</h2>
+
+                <p>
+                    Discover knowledge, explore educational resources
+                    and strengthen your concepts with a smarter
+                    learning experience.
+                </p>
+
+                <div class="edu-creator">
+                    ✦ Created By Abhinav
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- LEARNING DASHBOARD -->
+
+        <main>
+
+            <section class="edu-content">
+
+                <div class="edu-heading">
+                    <small>Learning Dashboard</small>
+                    <h2>Build Your Knowledge</h2>
+                    <p>
+                        Select your learning options and explore
+                        available educational resources.
+                    </p>
+                </div>
+
+                <div class="edu-selection">
+
+                    <div class="edu-selection-title">
+                        <h2>📚 Find Your Study Material</h2>
+                        <p>
+                            Choose a class, subject and chapter
+                            to get started.
+                        </p>
+                    </div>
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label for="classSelect">
+                                🎒 Your Class
+                            </label>
+
+                            <select id="classSelect">
+                                <option value="">Choose Class</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="subjectSelect">
+                                📘 Your Subject
+                            </label>
+
+                            <select id="subjectSelect">
+                                <option value="">Choose Subject</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="chapterSelect">
+                                📑 Select Chapter
+                            </label>
+
+                            <select id="chapterSelect">
+                                <option value="">Choose Chapter</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="languageSelect">
+                                🌐 Preferred Language
+                            </label>
+
+                            <select id="languageSelect">
+                                <option value="both">English + Hindi</option>
+                                <option value="english">English</option>
+                                <option value="hindi">Hindi</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+                    <!-- NOTES AND PRACTICE -->
+
+                    <div id="notesContainer">
+
+                        <section class="practice-section" id="practiceSection">
+
+                            <div class="practice-heading">
+                                <h2>🧠 Interactive Practice Zone</h2>
+                                <p>
+                                    Challenge your understanding
+                                    with different question formats.
+                                </p>
+                            </div>
+
+                            <div class="practice-categories">
+
+                                <button type="button"
+                                    onclick="filterPractice('MCQ')">
+                                    🟦 MCQ
+                                </button>
+
+                                <button type="button"
+                                    onclick="filterPractice('Very Short')">
+                                    🟢 Very Short
+                                </button>
+
+                                <button type="button"
+                                    onclick="filterPractice('Short')">
+                                    🟡 Short Answer
+                                </button>
+
+                                <button type="button"
+                                    onclick="filterPractice('Long')">
+                                    🔴 Long Answer
+                                </button>
+
+                                <button type="button"
+                                    onclick="filterPractice('HOTS')">
+                                    🔥 HOTS
+                                </button>
+
+                                <button type="button"
+                                    onclick="filterPractice('All')">
+                                    📚 All Questions
+                                </button>
+
+                            </div>
+
+                            <div id="allPracticeQuestions">
+                                <p>
+                                    Select your class, subject and chapter
+                                    to explore practice questions.
+                                </p>
+                            </div>
+
+                        </section>
+
+                        <h3>Welcome to Smart Learning!</h3>
+
+                        <p>
+                            Your study resources will appear here
+                            after selecting the required options.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- LEARNING ADVANTAGES -->
+
+            <section class="edu-content">
+
+                <div class="edu-heading">
+                    <small>Explore Possibilities</small>
+                    <h2>Designed for Better Learning</h2>
+                    <p>
+                        Make every learning session more meaningful.
+                    </p>
+                </div>
+
+                <div class="edu-features">
+
+                    <article class="edu-feature">
+                        <div class="edu-feature-icon">📖</div>
+                        <h3>Chapter Resources</h3>
+                        <p>
+                            Explore organized study material
+                            and understand important concepts.
+                        </p>
+                    </article>
+
+                    <article class="edu-feature">
+                        <div class="edu-feature-icon">📝</div>
+                        <h3>Practice & Test</h3>
+                        <p>
+                            Improve your understanding with
+                            different types of practice questions.
+                        </p>
+                    </article>
+
+                    <article class="edu-feature">
+                        <div class="edu-feature-icon">🎯</div>
+                        <h3>Focused Learning</h3>
+                        <p>
+                            Follow your subjects and chapters
+                            through a structured learning experience.
+                        </p>
+                    </article>
+
+                    <article class="edu-feature">
+                        <div class="edu-feature-icon">💡</div>
+                        <h3>Concept Clarity</h3>
+                        <p>
+                            Build knowledge through simple
+                            explanations and regular practice.
+                        </p>
+                    </article>
+
+                </div>
+
+            </section>
+
+
+            <!-- ABOUT -->
+
+            <section class="edu-content">
+
+                <div class="edu-about">
+
+                    <h2>Education Meets Innovation</h2>
+
+                    <p>
+                        SMART FUTURE ASSISTANT aims to make
+                        digital learning more accessible,
+                        organized and engaging. Explore available
+                        educational resources and take the next
+                        step in your learning journey.
+                    </p>
+
+                    <h3>Learn • Explore • Practice • Progress</h3>
+
+                </div>
+
+            </section>
+
+        </main>
+
+
+        <!-- FOOTER -->
+
+        <footer class="edu-footer">
+
+            <div class="edu-footer-grid">
+
+                <div class="edu-footer-item">
+                    <span>📊</span>
+                    <p>
+                        <strong>Smart Learning</strong><br>
+                        Knowledge Through Practice
+                    </p>
+                </div>
+
+                <div class="edu-footer-item">
+                    <span>🌱</span>
+                    <p>
+                        <strong>Go Green</strong><br>
+                        Learn for a Better Future
+                    </p>
+                </div>
+
+                <div class="edu-footer-item">
+                    <span>♾️</span>
+                    <p>
+                        <strong>Infinite Possibilities</strong><br>
+                        Keep Exploring
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="edu-footer-message">
+                🌍 Building a Smarter Digital Future
+            </div>
+
+            <div class="footer-copyright">
+
+                © <span id="currentYear">2026</span>
+                SMART FUTURE ASSISTANT
+
+                <br>
+
+                Created By Abhinav | All Rights Reserved
+
+            </div>
+
+        </footer>
+
+    </div>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script src="notes.js"></script>
+    <script src="script.js"></script>
+
+</body>
+</html>

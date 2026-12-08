@@ -1,0 +1,918 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Premium Experience | Smart Future Assistant</title>
+<meta name="description" content="Explore a smarter digital learning experience with Smart Future Assistant.">
+<meta name="author" content="Abhinav">
+<meta name="robots" content="index, follow">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --bg: #070b18;
+    --panel: rgba(18, 27, 52, 0.75);
+    --text: #f4f7ff;
+    --muted: #a5b1cc;
+    --cyan: #43e8ff;
+    --purple: #9b72ff;
+    --pink: #ff72c6;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    background:
+        radial-gradient(circle at 15% 15%, rgba(75, 91, 255, .22), transparent 30%),
+        radial-gradient(circle at 85% 30%, rgba(0, 220, 255, .14), transparent 28%),
+        radial-gradient(circle at 50% 90%, rgba(180, 65, 255, .15), transparent 35%);
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+/* NAVIGATION */
+
+header {
+    width: 100%;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(7, 11, 24, .82);
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid rgba(255,255,255,.08);
+}
+
+.navbar {
+    max-width: 1200px;
+    margin: auto;
+    padding: 19px 25px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    font-size: 19px;
+    font-weight: 900;
+    letter-spacing: -.7px;
+}
+
+.logo span {
+    color: var(--cyan);
+}
+
+.nav-links {
+    display: flex;
+    gap: 28px;
+    align-items: center;
+}
+
+.nav-links a {
+    font-size: 13px;
+    color: var(--muted);
+    transition: .3s;
+}
+
+.nav-links a:hover {
+    color: var(--cyan);
+}
+
+.nav-button {
+    padding: 11px 18px;
+    border-radius: 30px;
+    background: linear-gradient(110deg, var(--purple), #536dff);
+    color: white !important;
+    font-weight: 700;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 690px;
+    max-width: 1200px;
+    margin: auto;
+    padding: 110px 25px 90px;
+    display: grid;
+    grid-template-columns: 1.1fr .9fr;
+    align-items: center;
+    gap: 55px;
+}
+
+.eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 9px 15px;
+    border: 1px solid rgba(67,232,255,.25);
+    background: rgba(67,232,255,.07);
+    color: var(--cyan);
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 25px;
+}
+
+.eyebrow i {
+    width: 7px;
+    height: 7px;
+    background: var(--cyan);
+    border-radius: 50%;
+    box-shadow: 0 0 12px var(--cyan);
+}
+
+.hero h1 {
+    font-size: clamp(42px, 6vw, 76px);
+    line-height: 1.08;
+    letter-spacing: -4px;
+    font-weight: 900;
+    max-width: 700px;
+}
+
+.gradient-text {
+    background: linear-gradient(100deg, var(--cyan), #9c83ff, var(--pink));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.hero-description {
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.9;
+    max-width: 510px;
+    margin: 25px 0 32px;
+}
+
+.hero-actions {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+.primary-btn, .secondary-btn {
+    padding: 15px 23px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 800;
+    transition: .3s;
+}
+
+.primary-btn {
+    color: #07101d;
+    background: linear-gradient(110deg, var(--cyan), #9e9aff);
+    box-shadow: 0 8px 30px rgba(67,232,255,.17);
+    border: none;
+}
+
+.secondary-btn {
+    color: white;
+    background: rgba(255,255,255,.05);
+    border: 1px solid rgba(255,255,255,.15);
+}
+
+.primary-btn:hover, .secondary-btn:hover {
+    transform: translateY(-4px);
+}
+
+/* HERO VISUAL */
+
+.visual-area {
+    min-height: 410px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    perspective: 1000px;
+}
+
+.orbit {
+    width: 320px;
+    height: 320px;
+    border: 1px solid rgba(67,232,255,.25);
+    border-radius: 50%;
+    position: absolute;
+    animation: rotate 16s linear infinite;
+}
+
+.orbit.two {
+    width: 390px;
+    height: 250px;
+    transform: rotate(-35deg);
+    border-color: rgba(155,114,255,.35);
+    animation-direction: reverse;
+}
+
+.orbit::before {
+    content: "";
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--cyan);
+    box-shadow: 0 0 25px var(--cyan);
+    top: 35px;
+    left: 42px;
+}
+
+@keyframes rotate {
+    to { transform: rotate(360deg); }
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0) rotateY(-7deg); }
+    50% { transform: translateY(-17px) rotateY(7deg); }
+}
+
+.ai-core {
+    width: 220px;
+    height: 250px;
+    border-radius: 32px;
+    border: 1px solid rgba(255,255,255,.18);
+    background: linear-gradient(145deg, rgba(65,93,160,.35), rgba(31,25,76,.65));
+    backdrop-filter: blur(20px);
+    box-shadow: 0 25px 90px rgba(79,94,255,.25),
+                inset 0 0 40px rgba(67,232,255,.08);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 2;
+    animation: float 5s ease-in-out infinite;
+}
+
+.ai-icon {
+    width: 95px;
+    height: 95px;
+    display: grid;
+    place-items: center;
+    border-radius: 28px;
+    font-size: 47px;
+    background: linear-gradient(140deg, #43e8ff, #9570ff);
+    box-shadow: 0 0 50px rgba(67,232,255,.3);
+    margin-bottom: 20px;
+}
+
+.ai-core h3 {
+    font-size: 19px;
+    font-weight: 900;
+}
+
+.ai-core p {
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 8px;
+}
+
+/* GENERAL SECTION */
+
+.section {
+    max-width: 1200px;
+    margin: auto;
+    padding: 80px 25px;
+}
+
+.section-heading {
+    text-align: center;
+    max-width: 650px;
+    margin: 0 auto 48px;
+}
+
+.section-heading span {
+    color: var(--cyan);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.section-heading h2 {
+    font-size: clamp(29px, 4vw, 43px);
+    letter-spacing: -1.5px;
+    margin: 15px 0;
+}
+
+.section-heading p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* FEATURE CARDS */
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.feature-card {
+    min-height: 235px;
+    padding: 28px;
+    border-radius: 22px;
+    background: var(--panel);
+    border: 1px solid rgba(255,255,255,.09);
+    position: relative;
+    overflow: hidden;
+    transition: .35s;
+}
+
+.feature-card::after {
+    content: "";
+    position: absolute;
+    width: 150px;
+    height: 150px;
+    right: -65px;
+    bottom: -80px;
+    background: var(--glow, rgba(67,232,255,.2));
+    filter: blur(55px);
+}
+
+.feature-card:hover {
+    transform: translateY(-8px);
+    border-color: rgba(67,232,255,.4);
+    box-shadow: 0 18px 45px rgba(0,0,0,.2);
+}
+
+.feature-icon {
+    width: 53px;
+    height: 53px;
+    border-radius: 16px;
+    display: grid;
+    place-items: center;
+    font-size: 25px;
+    background: rgba(67,232,255,.1);
+    margin-bottom: 23px;
+}
+
+.feature-card h3 {
+    font-size: 17px;
+    margin-bottom: 12px;
+}
+
+.feature-card p {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.8;
+}
+
+/* EXPERIENCE */
+
+.experience {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 45px;
+    align-items: center;
+    border: 1px solid rgba(255,255,255,.09);
+    background: linear-gradient(120deg, rgba(35,46,91,.65), rgba(17,23,46,.75));
+    border-radius: 30px;
+    padding: 50px;
+    overflow: hidden;
+}
+
+.experience h2 {
+    font-size: 38px;
+    letter-spacing: -1.5px;
+    margin: 17px 0;
+}
+
+.experience p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+.experience-list {
+    margin-top: 25px;
+    display: grid;
+    gap: 14px;
+}
+
+.experience-list div {
+    font-size: 13px;
+    color: #dce6ff;
+}
+
+.experience-list span {
+    color: var(--cyan);
+    margin-right: 9px;
+}
+
+.dashboard-preview {
+    padding: 25px;
+    border: 1px solid rgba(255,255,255,.13);
+    background: rgba(5,10,27,.65);
+    border-radius: 22px;
+    transform: rotateY(-8deg) rotateX(4deg);
+    box-shadow: 0 25px 65px rgba(0,0,0,.25);
+}
+
+.preview-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.preview-dots {
+    display: flex;
+    gap: 5px;
+}
+
+.preview-dots i {
+    width: 7px;
+    height: 7px;
+    background: var(--purple);
+    border-radius: 50%;
+}
+
+.preview-box {
+    padding: 20px;
+    background: rgba(255,255,255,.045);
+    border-radius: 14px;
+    margin-bottom: 12px;
+}
+
+.preview-box h4 {
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+.preview-box p {
+    font-size: 11px;
+}
+
+.progress {
+    width: 100%;
+    height: 6px;
+    border-radius: 20px;
+    background: rgba(255,255,255,.1);
+    margin-top: 14px;
+    overflow: hidden;
+}
+
+.progress span {
+    display: block;
+    width: 75%;
+    height: 100%;
+    background: linear-gradient(90deg, var(--cyan), var(--purple));
+    border-radius: 20px;
+}
+
+/* STEPS */
+
+.steps-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.step {
+    padding: 28px;
+    border-left: 2px solid var(--purple);
+    background: rgba(255,255,255,.035);
+    border-radius: 0 18px 18px 0;
+}
+
+.step-number {
+    color: var(--cyan);
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.step h3 {
+    font-size: 17px;
+    margin: 17px 0 10px;
+}
+
+.step p {
+    font-size: 13px;
+    line-height: 1.8;
+    color: var(--muted);
+}
+
+/* CTA */
+
+.cta {
+    max-width: 1150px;
+    margin: 40px auto 100px;
+    padding: 70px 25px;
+    text-align: center;
+    border-radius: 30px;
+    border: 1px solid rgba(67,232,255,.2);
+    background:
+        radial-gradient(circle at 50% 0%, rgba(92,98,255,.25), transparent 55%),
+        rgba(18,27,52,.75);
+}
+
+.cta h2 {
+    font-size: clamp(30px, 4vw, 46px);
+    letter-spacing: -1.5px;
+    margin-bottom: 17px;
+}
+
+.cta p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.8;
+    max-width: 550px;
+    margin: 0 auto 28px;
+}
+
+/* FOOTER */
+
+footer {
+    border-top: 1px solid rgba(255,255,255,.08);
+    padding: 35px 25px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+footer strong {
+    color: white;
+}
+
+/* REVEAL ANIMATION */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(25px);
+    transition: opacity .7s ease, transform .7s ease;
+}
+
+.reveal.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* MOBILE */
+
+@media(max-width: 850px) {
+    .hero {
+        grid-template-columns: 1fr;
+        padding-top: 75px;
+        text-align: center;
+    }
+
+    .hero-description {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero-actions {
+        justify-content: center;
+    }
+
+    .visual-area {
+        min-height: 380px;
+    }
+
+    .features-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .experience {
+        grid-template-columns: 1fr;
+        padding: 30px;
+    }
+
+    .steps-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width: 600px) {
+    .navbar {
+        padding: 16px;
+    }
+
+    .logo {
+        font-size: 15px;
+    }
+
+    .nav-links {
+        gap: 12px;
+    }
+
+    .nav-links a {
+        font-size: 11px;
+    }
+
+    .nav-links .nav-button {
+        padding: 9px 12px;
+    }
+
+    .hero h1 {
+        letter-spacing: -2px;
+    }
+
+    .features-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .orbit {
+        width: 260px;
+        height: 260px;
+    }
+
+    .orbit.two {
+        width: 300px;
+        height: 210px;
+    }
+
+    .ai-core {
+        width: 185px;
+        height: 220px;
+    }
+
+    .experience h2 {
+        font-size: 30px;
+    }
+
+    .dashboard-preview {
+        transform: none;
+    }
+
+    .cta {
+        margin: 20px 15px 65px;
+        padding: 50px 20px;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <nav class="navbar">
+        <a href="index.html" class="logo">
+            SMART <span>FUTURE</span> ASSISTANT
+        </a>
+
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="education.html">Explore</a>
+            <a href="premium.html" class="nav-button">Experience</a>
+        </div>
+    </nav>
+</header>
+
+<main>
+
+<section class="hero">
+    <div class="hero-content reveal">
+        <div class="eyebrow">
+            <i></i>
+            A NEW WAY TO LEARN
+        </div>
+
+        <h1>
+            Discover a
+            <span class="gradient-text">Smarter</span>
+            Digital Future.
+        </h1>
+
+        <p class="hero-description">
+            Welcome to a modern learning environment where knowledge,
+            creativity and technology come together. Explore useful
+            digital tools and make every learning experience meaningful.
+        </p>
+
+        <div class="hero-actions">
+            <a href="education.html" class="primary-btn">Explore Learning →</a>
+            <a href="#features" class="secondary-btn">Discover Features</a>
+        </div>
+    </div>
+
+    <div class="visual-area">
+        <div class="orbit"></div>
+        <div class="orbit two"></div>
+
+        <div class="ai-core">
+            <div class="ai-icon">✦</div>
+            <h3>SMART FUTURE</h3>
+            <p>THINK • LEARN • CREATE</p>
+        </div>
+    </div>
+</section>
+
+<section class="section" id="features">
+    <div class="section-heading reveal">
+        <span>WHAT YOU CAN EXPLORE</span>
+        <h2>One Platform. <span class="gradient-text">Many Possibilities.</span></h2>
+        <p>
+            Discover different learning areas and digital utilities
+            designed to support your everyday educational journey.
+        </p>
+    </div>
+
+    <div class="features-grid">
+
+        <article class="feature-card reveal">
+            <div class="feature-icon">📚</div>
+            <h3>Smart Education</h3>
+            <p>Explore learning resources, chapter-based notes and practice material for your studies.</p>
+        </article>
+
+        <article class="feature-card reveal">
+            <div class="feature-icon">🌐</div>
+            <h3>Language Academy</h3>
+            <p>Discover language learning resources and develop your communication skills.</p>
+        </article>
+
+        <article class="feature-card reveal">
+            <div class="feature-icon">🧮</div>
+            <h3>Smart Calculator</h3>
+            <p>Use a simple digital calculator for everyday mathematical calculations.</p>
+        </article>
+
+        <article class="feature-card reveal">
+            <div class="feature-icon">🚀</div>
+            <h3>Career Discovery</h3>
+            <p>Explore different career fields, skills and educational pathways.</p>
+        </article>
+
+        <article class="feature-card reveal">
+            <div class="feature-icon">📅</div>
+            <h3>Daily Planner</h3>
+            <p>Organize your tasks, set learning goals and structure your daily routine.</p>
+        </article>
+
+        <article class="feature-card reveal">
+            <div class="feature-icon">🌱</div>
+            <h3>Eco Learning</h3>
+            <p>Understand environmental topics and explore ways to support a sustainable future.</p>
+        </article>
+
+    </div>
+</section>
+
+<section class="section">
+    <div class="experience reveal">
+
+        <div>
+            <div class="eyebrow">
+                <i></i>
+                DIGITAL LEARNING EXPERIENCE
+            </div>
+
+            <h2>Learning should be <span class="gradient-text">simple and inspiring.</span></h2>
+
+            <p>
+                A good digital platform should help learners explore,
+                understand and organize information with ease.
+                Smart Future Assistant brings multiple learning
+                experiences together in one place.
+            </p>
+
+            <div class="experience-list">
+                <div><span>✦</span> Easy-to-explore learning sections</div>
+                <div><span>✦</span> Useful educational utilities</div>
+                <div><span>✦</span> Modern and responsive interface</div>
+                <div><span>✦</span> Learning-focused digital resources</div>
+            </div>
+        </div>
+
+        <div class="dashboard-preview">
+            <div class="preview-top">
+                <strong>MY LEARNING SPACE</strong>
+                <div class="preview-dots">
+                    <i></i><i></i><i></i>
+                </div>
+            </div>
+
+            <div class="preview-box">
+                <h4>Learning Journey</h4>
+                <p>Explore new topics and build your knowledge.</p>
+                <div class="progress"><span></span></div>
+            </div>
+
+            <div class="preview-box">
+                <h4>Knowledge Explorer</h4>
+                <p>Discover educational topics and useful resources.</p>
+            </div>
+
+            <div class="preview-box">
+                <h4>Daily Goals</h4>
+                <p>Plan your activities and stay organized.</p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<section class="section">
+    <div class="section-heading reveal">
+        <span>GETTING STARTED</span>
+        <h2>Your Journey Starts <span class="gradient-text">Here.</span></h2>
+        <p>Explore the platform in a few simple steps.</p>
+    </div>
+
+    <div class="steps-grid">
+
+        <div class="step reveal">
+            <div class="step-number">STEP 01</div>
+            <h3>Explore</h3>
+            <p>Visit different sections and discover the learning resources available on the platform.</p>
+        </div>
+
+        <div class="step reveal">
+            <div class="step-number">STEP 02</div>
+            <h3>Learn</h3>
+            <p>Choose topics that interest you and use the available educational tools.</p>
+        </div>
+
+        <div class="step reveal">
+            <div class="step-number">STEP 03</div>
+            <h3>Grow</h3>
+            <p>Keep exploring new ideas and make learning a regular part of your routine.</p>
+        </div>
+
+    </div>
+</section>
+
+<section class="cta reveal">
+    <h2>Ready to Explore Your <span class="gradient-text">Future?</span></h2>
+    <p>
+        Take the next step in your learning journey.
+        Discover educational resources and explore new possibilities.
+    </p>
+    <a href="index.html" class="primary-btn">Visit Homepage →</a>
+</section>
+
+</main>
+
+<footer>
+    <p><strong>SMART FUTURE ASSISTANT</strong></p>
+    <p style="margin-top:10px;">Designed and developed by Abhinav</p>
+    <p style="margin-top:8px;">© 2026 Smart Future Assistant. All rights reserved.</p>
+</footer>
+
+<script>
+const revealElements = document.querySelectorAll(".reveal");
+
+if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add("show");
+                observer.unobserve(entry.target);
+            }
+        });
+    }, {
+        threshold: 0.12
+    });
+
+    revealElements.forEach(element => observer.observe(element));
+} else {
+    revealElements.forEach(element => element.classList.add("show"));
+}
+</script>
+
+</body>
+</html>

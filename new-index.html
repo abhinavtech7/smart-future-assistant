@@ -1,0 +1,807 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>SMART FUTURE | Smart Future Assistant</title>
+
+<meta name="description" content="SMART FUTURE - Your Smart Future Assistant. Explore education, technology, AI, career guidance, knowledge and digital tools.">
+<meta name="robots" content="index, follow">
+<meta name="author" content="SMART FUTURE">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800;900&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg: #03051b;
+    --panel: #101638;
+    --text: #ffffff;
+    --muted: #c8d4f5;
+    --cyan: #00eaff;
+    --purple: #a000ff;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Poppins', sans-serif;
+    overflow-x: hidden;
+    transition: .3s;
+}
+
+body.light {
+    --bg: #eaf1ff;
+    --panel: #ffffff;
+    --text: #101a3c;
+    --muted: #39486b;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* NAVBAR */
+
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding: 16px 4%;
+    background: rgba(3,5,27,.96);
+    border-bottom: 2px solid #543bff;
+    box-shadow: 0 5px 25px #381aff55;
+}
+
+.brand h1 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 25px;
+    background: linear-gradient(90deg,#fff,#00eaff,#a000ff);
+    background-clip: text;
+    color: transparent;
+}
+
+.brand p {
+    font-size: 11px;
+    color: #00eaff;
+    letter-spacing: 2px;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+.nav-links a {
+    padding: 9px 12px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    transition: .3s;
+}
+
+.nav-links a:hover,
+.nav-links .active {
+    background: linear-gradient(120deg,#7900ff,#008cff);
+    box-shadow: 0 0 15px #6d36ff;
+}
+
+.nav-btn {
+    padding: 10px 14px;
+    border: 1px solid #685bff;
+    border-radius: 25px;
+    background: #111638;
+    color: white;
+    cursor: pointer;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 420px;
+    padding: 65px 7%;
+    display: grid;
+    grid-template-columns: 1.2fr .8fr;
+    align-items: center;
+    gap: 25px;
+    background:
+    radial-gradient(circle at 70% 50%,#1646a8,transparent 45%),
+    linear-gradient(120deg,#08052d,#071b4e,#030b25);
+    border-bottom: 2px solid #226bff;
+}
+
+.hero-content h3 {
+    font-size: 26px;
+    color: #fff;
+}
+
+.hero-content h1 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(35px,6vw,65px);
+    font-weight: 900;
+    background: linear-gradient(90deg,#fff,#00eaff,#9a4bff);
+    background-clip: text;
+    color: transparent;
+}
+
+.hero-content h2 {
+    font-size: 21px;
+    color: #00eaff;
+    margin-top: 10px;
+}
+
+.hero-content p {
+    color: #dce6ff;
+    margin-top: 15px;
+    line-height: 1.8;
+}
+
+.hero-btn {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 13px 25px;
+    border-radius: 30px;
+    background: linear-gradient(120deg,#8500ff,#007bff);
+    color: white;
+    font-weight: 700;
+    box-shadow: 0 0 20px #753cff;
+    transition: .3s;
+}
+
+.hero-btn:hover {
+    transform: translateY(-4px);
+}
+
+.hero-art {
+    text-align: center;
+}
+
+.robot {
+    font-size: 125px;
+    display: inline-block;
+    filter: drop-shadow(0 0 25px #00dfff);
+    animation: float 3s ease-in-out infinite;
+}
+
+.earth {
+    font-size: 80px;
+    display: block;
+    animation: float 4s ease-in-out infinite;
+}
+
+@keyframes float {
+    50% { transform: translateY(-15px); }
+}
+
+/* SEARCH */
+
+.search-area {
+    width: min(700px,90%);
+    margin: 35px auto;
+}
+
+.search-box {
+    display: flex;
+    padding: 7px;
+    border: 2px solid #008cff;
+    border-radius: 40px;
+    background: #0c1235;
+    box-shadow: 0 0 20px #008cff70;
+}
+
+.search-box input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: white;
+    padding: 12px 18px;
+    font-size: 14px;
+}
+
+.search-box button {
+    border: none;
+    border-radius: 30px;
+    padding: 12px 22px;
+    background: linear-gradient(120deg,#8500ff,#007bff);
+    color: white;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+/* SECTION */
+
+.section-title {
+    text-align: center;
+    font-size: 29px;
+    color: #00eaff;
+    margin: 35px 10px;
+    text-shadow: 0 0 15px #008cff;
+}
+
+/* CARDS */
+
+.cards {
+    padding: 10px 5% 45px;
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 22px;
+}
+
+.card {
+    min-height: 190px;
+    padding: 23px;
+    border-radius: 20px;
+    background: linear-gradient(145deg,#151b45,#080d29);
+    border: 1px solid var(--color);
+    box-shadow: 0 0 15px var(--glow);
+    transition: .3s;
+}
+
+.card:hover {
+    transform: translateY(-9px);
+    box-shadow: 0 0 28px var(--glow);
+}
+
+.card-icon {
+    font-size: 43px;
+    margin-bottom: 12px;
+}
+
+.card h3 {
+    color: var(--color);
+    font-size: 18px;
+    margin-bottom: 9px;
+}
+
+.card p {
+    color: #cbd8f5;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.explore {
+    display: inline-block;
+    margin-top: 13px;
+    color: white;
+    font-weight: 700;
+    font-size: 13px;
+}
+
+.purple {--color:#b65aff;--glow:#a000ff;}
+.green {--color:#62ff82;--glow:#39ff70;}
+.blue {--color:#54aaff;--glow:#008cff;}
+.gold {--color:#ffcb55;--glow:#ffae00;}
+.cyan {--color:#00eaff;--glow:#00dfff;}
+.pink {--color:#ff64db;--glow:#ff00d9;}
+.orange {--color:#ff9a55;--glow:#ff6500;}
+.rocket {--color:#aa83ff;--glow:#8b35ff;}
+
+/* ASSISTANT */
+
+.assistant {
+    margin: 10px 5% 45px;
+    padding: 40px 25px;
+    text-align: center;
+    border: 1px solid #00eaff;
+    border-radius: 25px;
+    background: linear-gradient(120deg,#101943,#11104a);
+    box-shadow: 0 0 25px #008cff50;
+}
+
+.assistant .icon {
+    font-size: 65px;
+}
+
+.assistant h2 {
+    color: #00eaff;
+    margin: 12px 0;
+}
+
+.assistant p {
+    color: #d5e3ff;
+    line-height: 1.8;
+}
+
+.assistant button {
+    margin-top: 20px;
+    padding: 13px 28px;
+    border: none;
+    border-radius: 30px;
+    color: white;
+    background: linear-gradient(120deg,#8500ff,#007bff);
+    cursor: pointer;
+    font-weight: 700;
+}
+
+/* ABOUT */
+
+.about {
+    margin: 10px 5% 40px;
+    padding: 35px;
+    text-align: center;
+    border: 1px solid #a000ff;
+    border-radius: 22px;
+    background: linear-gradient(120deg,#10153f,#071d4d);
+}
+
+.about h2 {
+    color: #00eaff;
+    margin-bottom: 15px;
+}
+
+.about p {
+    max-width: 850px;
+    margin: auto;
+    color: #dce8ff;
+    line-height: 1.9;
+}
+
+/* FOOTER */
+
+footer {
+    background: #050821;
+    border-top: 2px solid #753cff;
+    padding: 30px 20px;
+    text-align: center;
+}
+
+footer h2 {
+    font-family: 'Orbitron', sans-serif;
+    color: #00eaff;
+    margin-bottom: 10px;
+}
+
+footer p {
+    color: #bdc9e9;
+    margin: 7px;
+    font-size: 13px;
+}
+
+.footer-links {
+    margin: 18px 0;
+}
+
+.footer-links a {
+    color: #00eaff;
+    margin: 8px;
+    font-size: 13px;
+}
+
+/* QR */
+
+.qr-float {
+    position: fixed;
+    right: 20px;
+    bottom: 22px;
+    z-index: 9999;
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    border: 2px solid #00eaff;
+    background: linear-gradient(135deg,#8500ff,#007bff);
+    color: white;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+.qr-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    background: #000c;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+}
+
+.qr-content {
+    background: #10183e;
+    border: 2px solid #8b5cff;
+    border-radius: 22px;
+    padding: 25px;
+    text-align: center;
+    width: min(330px,100%);
+}
+
+#qrcode {
+    background: white;
+    padding: 10px;
+    display: inline-block;
+    margin: 18px;
+    border-radius: 10px;
+}
+
+.qr-content button {
+    padding: 10px 25px;
+    border: none;
+    border-radius: 25px;
+    background: #8500ff;
+    color: white;
+    cursor: pointer;
+}
+
+@media(max-width:1000px) {
+    .cards {
+        grid-template-columns: repeat(2,1fr);
+    }
+}
+
+@media(max-width:650px) {
+    .navbar {
+        justify-content: center;
+    }
+
+    .nav-links {
+        justify-content: center;
+    }
+
+    .nav-links a {
+        font-size: 11px;
+        padding: 7px;
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding: 40px 18px;
+    }
+
+    .robot { font-size: 90px; }
+    .earth { font-size: 65px; }
+
+    .cards {
+        grid-template-columns: 1fr;
+        padding: 10px 17px 30px;
+    }
+
+    .about {
+        padding: 22px;
+    }
+
+    .section-title {
+        font-size: 23px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<header class="navbar">
+
+    <a href="./index.html" class="brand">
+        <h1>SMART FUTURE</h1>
+        <p>YOUR SMART FUTURE ASSISTANT</p>
+    </a>
+
+    <nav class="nav-links">
+        <a href="./index.html" class="active">⌂ Home</a>
+        <a href="./education.html">📚 Education</a>
+        <a href="./eco.html">🌱 Eco</a>
+        <a href="./calculator.html">🧮 Calculator</a>
+        <a href="./career.html">🎯 Career</a>
+        <a href="./knowledge.html">💡 Knowledge</a>
+        <a href="./about.html">About Us</a>
+        <a href="./contact.html">Contact</a>
+    </nav>
+
+    <button class="nav-btn" onclick="toggleTheme()">☀️ Theme</button>
+
+</header>
+
+<!-- HERO -->
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <h3>WELCOME TO</h3>
+
+        <h1>SMART FUTURE</h1>
+
+        <h2>YOUR SMART FUTURE ASSISTANT</h2>
+
+        <p>
+            Explore Technology, Education, Artificial Intelligence,
+            Knowledge and Innovation — All in One Place.
+        </p>
+
+        <a href="#features" class="hero-btn">
+            EXPLORE NOW →
+        </a>
+
+    </div>
+
+    <div class="hero-art">
+        <span class="robot">🤖</span>
+        <span class="earth">🌍</span>
+    </div>
+
+</section>
+
+<!-- SEARCH -->
+
+<div class="search-area">
+
+    <div class="search-box">
+
+        <input id="searchInput"
+        type="text"
+        placeholder="Search Education, AI, Career, Calculator...">
+
+        <button onclick="searchWebsite()">Search</button>
+
+    </div>
+
+</div>
+
+<!-- FEATURES -->
+
+<h2 class="section-title" id="features">
+    ✨ EXPLORE SMART FUTURE ✨
+</h2>
+
+<section class="cards">
+
+    <a href="./education.html" class="card purple">
+        <div class="card-icon">📚</div>
+        <h3>Smart Education</h3>
+        <p>Explore Notes, Quizzes, Questions and Learning Resources.</p>
+        <span class="explore">Explore →</span>
+    </a>
+
+    <a href="./eco.html" class="card green">
+        <div class="card-icon">🌱</div>
+        <h3>Eco Assistant</h3>
+        <p>Discover Nature, Environment and Sustainable Living.</p>
+        <span class="explore">Explore →</span>
+    </a>
+
+    <a href="./calculator.html" class="card blue">
+        <div class="card-icon">🧮</div>
+        <h3>Smart Calculator</h3>
+        <p>Perform Mathematical Calculations Easily.</p>
+        <span class="explore">Explore →</span>
+    </a>
+
+    <a href="./language.html" class="card gold">
+        <div class="card-icon">🌐</div>
+        <h3>Language World</h3>
+        <p>Explore Languages and Improve Communication Skills.</p>
+        <span class="explore">Explore →</span>
+    </a>
+
+    <a href="./career.html" class="card cyan">
+        <div class="card-icon">🎯</div>
+        <h3>Career Guide</h3>
+        <p>Discover Career Paths and Future Opportunities.</p>
+        <span class="explore">Explore →</span>
+    </a>
+
+    <a href="./planner.html" class="card orange">
+        <div class="card-icon">📅</div>
+        <h3>Daily Planner</h3>
+        <p>Organize Tasks, Goals and Daily Activities.</p>
+        <span class="explore">Explore →</span>
+    </a>
+
+    <a href="./knowledge.html" class="card pink">
+        <div class="card-icon">💡</div>
+        <h3>Knowledge Hub</h3>
+        <p>Discover Interesting Facts, Science and General Knowledge.</p>
+        <span class="explore">Explore →</span>
+    </a>
+
+    <a href="./innovation.html" class="card rocket">
+        <div class="card-icon">🚀</div>
+        <h3>Innovation Zone</h3>
+        <p>Explore Future Technology, Ideas and Innovation.</p>
+        <span class="explore">Explore →</span>
+    </a>
+
+</section>
+
+<!-- SMART ASSISTANT -->
+
+<section class="assistant">
+
+    <div class="icon">🤖</div>
+
+    <h2>SMART FUTURE ASSISTANT</h2>
+
+    <p>
+        Your digital companion for learning, exploring and discovering.
+        A smarter way to access knowledge and technology.
+    </p>
+
+    <button onclick="openAssistant()">
+        OPEN ASSISTANT →
+    </button>
+
+</section>
+
+<!-- ABOUT -->
+
+<section class="about">
+
+    <h2>🌟 ABOUT SMART FUTURE</h2>
+
+    <p>
+        SMART FUTURE is a knowledge and technology-based
+        platform designed to bring education, innovation,
+        digital tools and useful information together.
+
+        Our vision is to make learning easier, smarter
+        and more accessible.
+
+        <br><br>
+
+        <strong>LEARN • EXPLORE • INNOVATE • GROW</strong>
+
+    </p>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+    <h2>SMART FUTURE</h2>
+
+    <p>Your Smart Future Assistant</p>
+
+    <div class="footer-links">
+        <a href="./about.html">About Us</a>
+        <a href="./contact.html">Contact Us</a>
+        <a href="./privacy-policy.html">Privacy Policy</a>
+        <a href="./disclaimer.html">Disclaimer</a>
+    </div>
+
+    <p>© 2026 SMART FUTURE. All Rights Reserved.</p>
+
+    <p>Dream Big • Learn Better • Achieve More!</p>
+
+</footer>
+
+<!-- QR BUTTON -->
+
+<button class="qr-float" onclick="openQR()" title="Share Website">
+    ▦
+</button>
+
+<div class="qr-modal" id="qrModal">
+
+    <div class="qr-content">
+
+        <h2>🌍 SMART FUTURE</h2>
+
+        <p>Scan to visit our website</p>
+
+        <div id="qrcode"></div>
+
+        <p>Smart Technology, Better Future!</p>
+
+        <br>
+
+        <button onclick="closeQR()">Close</button>
+
+    </div>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+<script>
+
+/* THEME */
+
+function toggleTheme() {
+    document.body.classList.toggle("light");
+}
+
+/* SEARCH */
+
+function searchWebsite() {
+
+    const input = document.getElementById("searchInput");
+    const query = input.value.trim().toLowerCase();
+
+    if (!query) {
+        alert("Please enter something to search!");
+        input.focus();
+        return;
+    }
+
+    const pages = [
+        {url:"./education.html",keywords:["education","study","notes","ncert","quiz","पढ़ाई","नोट्स"]},
+        {url:"./eco.html",keywords:["eco","environment","nature","pollution","earth","पर्यावरण"]},
+        {url:"./calculator.html",keywords:["calculator","math","calculate","गणित"]},
+        {url:"./language.html",keywords:["language","english","hindi","भाषा"]},
+        {url:"./career.html",keywords:["career","job","future","profession","करियर"]},
+        {url:"./planner.html",keywords:["planner","plan","routine","योजना"]},
+        {url:"./knowledge.html",keywords:["knowledge","facts","science","ज्ञान"]},
+        {url:"./innovation.html",keywords:["innovation","technology","robot","space","तकनीक"]}
+    ];
+
+    const found = pages.find(page =>
+        page.keywords.some(word => query.includes(word))
+    );
+
+    if (found) {
+        window.location.href = found.url;
+    } else {
+        alert("No matching page found. Try another keyword.");
+    }
+}
+
+document.getElementById("searchInput")
+.addEventListener("keydown", function(event) {
+    if (event.key === "Enter") {
+        searchWebsite();
+    }
+});
+
+/* ASSISTANT */
+
+function openAssistant() {
+    window.location.href = "./assistant.html";
+}
+
+/* QR CODE */
+
+let qrCreated = false;
+
+function openQR() {
+
+    document.getElementById("qrModal").style.display = "flex";
+
+    if (!qrCreated) {
+
+        const qrBox = document.getElementById("qrcode");
+
+        if (typeof QRCode !== "undefined") {
+
+            new QRCode(qrBox, {
+                text: window.location.href,
+                width: 180,
+                height: 180,
+                correctLevel: QRCode.CorrectLevel.H
+            });
+
+            qrCreated = true;
+
+        } else {
+            qrBox.innerHTML = "QR library could not load.";
+        }
+    }
+}
+
+function closeQR() {
+    document.getElementById("qrModal").style.display = "none";
+}
+
+</script>
+
+</body>
+</html>

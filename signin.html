@@ -1,0 +1,536 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>SMART LEARN X | Student Sign In</title>
+
+  <meta name="description" content="Sign in to Smart Learn X and explore your learning dashboard.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="author" content="Abhinav">
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap');
+
+    :root {
+      --bg: #080e19;
+      --panel: rgba(17, 29, 46, 0.88);
+      --cyan: #45d9e8;
+      --gold: #e8bd76;
+      --text: #f3f7fc;
+      --muted: #94a5b9;
+      --border: rgba(155, 190, 210, 0.15);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      padding: 25px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'DM Sans', sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(ellipse at 15% 15%, rgba(30, 117, 145, .20), transparent 38%),
+        radial-gradient(ellipse at 90% 85%, rgba(180, 130, 65, .12), transparent 35%),
+        var(--bg);
+      overflow-x: hidden;
+    }
+
+    /* Background decoration */
+    .background-grid {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: .16;
+      background-image:
+        linear-gradient(rgba(130, 180, 200, .12) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(130, 180, 200, .12) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: linear-gradient(to bottom, black, transparent 85%);
+    }
+
+    .orb {
+      position: fixed;
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      filter: blur(90px);
+      pointer-events: none;
+      opacity: .18;
+      animation: float 9s ease-in-out infinite alternate;
+    }
+
+    .orb-one {
+      background: #21c6d8;
+      top: -100px;
+      left: -80px;
+    }
+
+    .orb-two {
+      background: #c28b45;
+      bottom: -120px;
+      right: -70px;
+      animation-delay: 2s;
+    }
+
+    @keyframes float {
+      from { transform: translate(0, 0); }
+      to { transform: translate(35px, 45px); }
+    }
+
+    /* Main layout */
+    .page-wrapper {
+      width: 100%;
+      max-width: 950px;
+      min-height: 590px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border: 1px solid var(--border);
+      border-radius: 25px;
+      overflow: hidden;
+      background: rgba(12, 22, 36, .83);
+      box-shadow: 0 30px 90px rgba(0, 0, 0, .42);
+      backdrop-filter: blur(20px);
+      animation: appear .7s ease both;
+      position: relative;
+      z-index: 1;
+    }
+
+    @keyframes appear {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Left section */
+    .welcome-panel {
+      padding: 45px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background:
+        linear-gradient(145deg, rgba(28, 68, 83, .78), rgba(11, 24, 39, .95));
+      border-right: 1px solid var(--border);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .welcome-panel::after {
+      content: "";
+      position: absolute;
+      width: 300px;
+      height: 300px;
+      border: 1px solid rgba(69, 217, 232, .13);
+      border-radius: 50%;
+      right: -160px;
+      bottom: -100px;
+      box-shadow:
+        0 0 0 35px rgba(69, 217, 232, .025),
+        0 0 0 75px rgba(69, 217, 232, .02);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 43px;
+      height: 43px;
+      border-radius: 13px;
+      display: grid;
+      place-items: center;
+      color: #08131e;
+      font-size: 23px;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--cyan), #b1f4e8);
+      box-shadow: 0 7px 22px rgba(69, 217, 232, .2);
+    }
+
+    .brand-name {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: .7px;
+    }
+
+    .brand-name span {
+      color: var(--cyan);
+    }
+
+    .welcome-content {
+      position: relative;
+      z-index: 1;
+      margin: 65px 0;
+    }
+
+    .eyebrow {
+      color: var(--gold);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 2.5px;
+      margin-bottom: 20px;
+    }
+
+    .welcome-content h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(32px, 4vw, 47px);
+      line-height: 1.13;
+      letter-spacing: -1.8px;
+      margin-bottom: 20px;
+    }
+
+    .welcome-content h1 span {
+      color: var(--cyan);
+    }
+
+    .welcome-content p {
+      max-width: 330px;
+      color: #a9bac9;
+      font-size: 14px;
+      line-height: 1.9;
+    }
+
+    .welcome-bottom {
+      color: #91a6b7;
+      font-size: 12px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .welcome-bottom span {
+      color: var(--gold);
+    }
+
+    /* Right form section */
+    .form-panel {
+      padding: 48px 42px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .form-heading {
+      margin-bottom: 32px;
+    }
+
+    .form-heading .small-label {
+      color: var(--cyan);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      margin-bottom: 12px;
+    }
+
+    .form-heading h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 31px;
+      letter-spacing: -1px;
+      margin-bottom: 9px;
+    }
+
+    .form-heading p {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .form-group {
+      margin-bottom: 19px;
+    }
+
+    .form-group label {
+      display: block;
+      color: #d9e4ed;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 9px;
+    }
+
+    .input-wrap {
+      position: relative;
+    }
+
+    .input-wrap .input-icon {
+      position: absolute;
+      left: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #7894a7;
+      font-size: 16px;
+    }
+
+    .input-wrap input {
+      width: 100%;
+      height: 51px;
+      padding: 0 15px 0 43px;
+      color: white;
+      background: rgba(5, 14, 25, .72);
+      border: 1px solid rgba(150, 180, 200, .19);
+      border-radius: 11px;
+      outline: none;
+      font-size: 13px;
+      font-family: inherit;
+      transition: .25s ease;
+    }
+
+    .input-wrap input::placeholder {
+      color: #65788c;
+    }
+
+    .input-wrap input:focus {
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 3px rgba(69, 217, 232, .10);
+    }
+
+    .signin-btn {
+      width: 100%;
+      height: 52px;
+      margin-top: 9px;
+      border: none;
+      border-radius: 11px;
+      background: linear-gradient(100deg, #45d9e8, #86e5d5);
+      color: #071720;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: .5px;
+      cursor: pointer;
+      transition: .25s ease;
+    }
+
+    .signin-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(69, 217, 232, .20);
+      filter: brightness(1.06);
+    }
+
+    .signin-btn:active {
+      transform: translateY(0);
+    }
+
+    #signinMessage {
+      min-height: 22px;
+      margin-top: 17px;
+      text-align: center;
+      font-size: 13px;
+      color: #75e4c3;
+      line-height: 1.5;
+    }
+
+    .back-home {
+      display: block;
+      text-align: center;
+      margin-top: 16px;
+      color: #9db2c4;
+      text-decoration: none;
+      font-size: 12px;
+      transition: .2s;
+    }
+
+    .back-home:hover {
+      color: var(--cyan);
+    }
+
+    .creator {
+      margin-top: 29px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      color: #8297a9;
+      font-size: 11px;
+      letter-spacing: .5px;
+    }
+
+    .creator strong {
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    /* Mobile */
+    @media (max-width: 700px) {
+      body {
+        padding: 15px;
+      }
+
+      .page-wrapper {
+        max-width: 440px;
+        grid-template-columns: 1fr;
+        min-height: auto;
+      }
+
+      .welcome-panel {
+        padding: 25px;
+        min-height: 230px;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .welcome-content {
+        margin: 35px 0 20px;
+      }
+
+      .welcome-content h1 {
+        font-size: 34px;
+      }
+
+      .welcome-content p {
+        font-size: 12px;
+      }
+
+      .welcome-bottom {
+        font-size: 10px;
+      }
+
+      .form-panel {
+        padding: 34px 25px;
+      }
+
+      .form-heading h2 {
+        font-size: 27px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="background-grid"></div>
+  <div class="orb orb-one"></div>
+  <div class="orb orb-two"></div>
+
+  <main class="page-wrapper">
+
+    <!-- Welcome section -->
+    <section class="welcome-panel">
+
+      <div class="brand">
+        <div class="brand-icon">S</div>
+        <div class="brand-name">SMART <span>LEARN X</span></div>
+      </div>
+
+      <div class="welcome-content">
+        <div class="eyebrow">YOUR LEARNING SPACE</div>
+
+        <h1>Think Better.<br>
+          Learn <span>Smarter.</span></h1>
+
+        <p>
+          Welcome to a smarter learning experience.
+          Explore knowledge, discover useful tools and
+          take the next step in your learning journey.
+        </p>
+      </div>
+
+      <div class="welcome-bottom">
+        Built for curious minds <span>✦</span> Made for the future
+      </div>
+
+    </section>
+
+    <!-- Sign in section -->
+    <section class="form-panel">
+
+      <div class="form-heading">
+        <div class="small-label">STUDENT ACCESS</div>
+        <h2>Welcome back.</h2>
+        <p>Enter your details to continue to your learning space.</p>
+      </div>
+
+      <form id="signinForm">
+
+        <div class="form-group">
+          <label for="userName">Your Name</label>
+          <div class="input-wrap">
+            <span class="input-icon">♙</span>
+            <input
+              type="text"
+              id="userName"
+              placeholder="Enter your name"
+              autocomplete="name"
+              required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="userEmail">Email Address</label>
+          <div class="input-wrap">
+            <span class="input-icon">✉</span>
+            <input
+              type="email"
+              id="userEmail"
+              placeholder="Enter your email"
+              autocomplete="email"
+              required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="userPassword">Password</label>
+          <div class="input-wrap">
+            <span class="input-icon">⌑</span>
+            <input
+              type="password"
+              id="userPassword"
+              placeholder="Enter your password"
+              minlength="6"
+              autocomplete="current-password"
+              required>
+          </div>
+        </div>
+
+        <button type="submit" class="signin-btn">
+          CONTINUE TO LEARNING →
+        </button>
+
+      </form>
+
+      <p id="signinMessage" role="status" aria-live="polite"></p>
+
+      <a href="index.html" class="back-home">
+        ← Back to Home
+      </a>
+
+      <p class="creator">
+        Created with purpose by <strong>Abhinav</strong>
+      </p>
+
+    </section>
+
+  </main>
+
+  <script>
+    document.getElementById("signinForm").addEventListener("submit", function(event) {
+      event.preventDefault();
+
+      const name = document.getElementById("userName").value.trim();
+
+      document.getElementById("signinMessage").textContent =
+        "Welcome, " + name + "! Your demo sign-in was submitted.";
+    });
+  </script>
+
+</body>
+</html>

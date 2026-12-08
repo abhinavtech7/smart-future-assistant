@@ -1,0 +1,546 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Disclaimer | SMART FUTURE ASSISTANT</title>
+
+    <meta name="description" content="Read the disclaimer for SMART FUTURE ASSISTANT, including information about educational content, external links, advertising and website usage.">
+    <meta name="robots" content="index, follow">
+    <meta name="author" content="Abhinav">
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+        :root {
+            --background: #080d18;
+            --surface: #111c2d;
+            --surface-light: #17253a;
+            --primary: #48e0c2;
+            --secondary: #62a8ff;
+            --text: #f1f5f9;
+            --muted: #a5b3c7;
+            --border: rgba(120, 170, 210, 0.16);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background:
+                radial-gradient(circle at 15% 5%, #123044 0, transparent 32%),
+                radial-gradient(circle at 90% 45%, #14213c 0, transparent 30%),
+                var(--background);
+            color: var(--text);
+            line-height: 1.75;
+            min-height: 100vh;
+        }
+
+        a {
+            color: inherit;
+        }
+
+        .site-header {
+            width: 100%;
+            padding: 18px 7%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            background: rgba(8, 13, 24, 0.88);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(14px);
+        }
+
+        .brand {
+            font-size: 21px;
+            font-weight: 800;
+            letter-spacing: -0.8px;
+            text-decoration: none;
+            color: var(--primary);
+        }
+
+        .brand span {
+            color: var(--text);
+        }
+
+        .navigation {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        .navigation a {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--muted);
+            text-decoration: none;
+            transition: color 0.25s ease;
+        }
+
+        .navigation a:hover {
+            color: var(--primary);
+        }
+
+        .hero {
+            text-align: center;
+            padding: 85px 20px 55px;
+        }
+
+        .hero-tag {
+            display: inline-block;
+            padding: 7px 15px;
+            border: 1px solid rgba(72, 224, 194, 0.3);
+            background: rgba(72, 224, 194, 0.08);
+            color: var(--primary);
+            border-radius: 30px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            margin-bottom: 22px;
+        }
+
+        .hero h1 {
+            font-size: clamp(36px, 6vw, 58px);
+            line-height: 1.15;
+            letter-spacing: -2px;
+            font-weight: 800;
+            margin-bottom: 15px;
+        }
+
+        .hero h1 span {
+            color: var(--primary);
+        }
+
+        .hero p {
+            max-width: 620px;
+            margin: auto;
+            color: var(--muted);
+            font-size: 15px;
+        }
+
+        .page-container {
+            width: min(920px, 90%);
+            margin: 0 auto 85px;
+        }
+
+        .notice {
+            display: flex;
+            gap: 15px;
+            align-items: flex-start;
+            padding: 20px 22px;
+            background: rgba(98, 168, 255, 0.08);
+            border: 1px solid rgba(98, 168, 255, 0.2);
+            border-radius: 14px;
+            margin-bottom: 25px;
+        }
+
+        .notice-icon {
+            font-size: 23px;
+            line-height: 1.4;
+        }
+
+        .notice p {
+            color: #c4d5e9;
+            font-size: 13px;
+        }
+
+        .notice strong {
+            color: var(--secondary);
+        }
+
+        .policy-card {
+            background: linear-gradient(145deg, #132238, #0f1929);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 38px;
+            box-shadow: 0 25px 65px rgba(0, 0, 0, 0.22);
+        }
+
+        .policy-section {
+            padding: 23px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .policy-section:first-child {
+            padding-top: 0;
+        }
+
+        .policy-section:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .section-heading {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            margin-bottom: 11px;
+        }
+
+        .section-number {
+            width: 34px;
+            height: 34px;
+            display: grid;
+            place-items: center;
+            flex-shrink: 0;
+            border-radius: 10px;
+            background: rgba(72, 224, 194, 0.1);
+            color: var(--primary);
+            font-size: 13px;
+            font-weight: 800;
+        }
+
+        .policy-section h2 {
+            font-size: 17px;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .policy-section p {
+            color: var(--muted);
+            font-size: 13.5px;
+            padding-left: 47px;
+        }
+
+        .policy-section a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .policy-section a:hover {
+            text-decoration: underline;
+        }
+
+        .site-details {
+            margin-top: 30px;
+            padding: 23px;
+            background: var(--surface-light);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+        }
+
+        .site-details h3 {
+            font-size: 15px;
+            margin-bottom: 12px;
+            color: var(--primary);
+        }
+
+        .detail-line {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 7px 0;
+            border-bottom: 1px solid var(--border);
+            font-size: 12px;
+        }
+
+        .detail-line:last-child {
+            border-bottom: none;
+        }
+
+        .detail-line span:first-child {
+            color: var(--muted);
+        }
+
+        .detail-line span:last-child {
+            color: var(--text);
+            font-weight: 600;
+            text-align: right;
+        }
+
+        .footer {
+            background: #070b13;
+            border-top: 1px solid var(--border);
+            padding: 35px 7%;
+            text-align: center;
+        }
+
+        .footer-brand {
+            color: var(--primary);
+            font-size: 17px;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .footer p {
+            color: #8291a5;
+            font-size: 12px;
+        }
+
+        .footer-links {
+            margin: 15px 0;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .footer-links a {
+            color: #a5b3c7;
+            font-size: 12px;
+            text-decoration: none;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary);
+        }
+
+        @media (max-width: 650px) {
+            .site-header {
+                justify-content: center;
+                flex-direction: column;
+                padding: 16px 5%;
+            }
+
+            .navigation {
+                justify-content: center;
+                gap: 16px;
+            }
+
+            .hero {
+                padding: 65px 18px 40px;
+            }
+
+            .hero h1 {
+                letter-spacing: -1px;
+            }
+
+            .policy-card {
+                padding: 23px 18px;
+            }
+
+            .policy-section p {
+                padding-left: 0;
+            }
+
+            .section-heading {
+                align-items: flex-start;
+            }
+
+            .detail-line {
+                flex-direction: column;
+                gap: 2px;
+            }
+
+            .detail-line span:last-child {
+                text-align: left;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="site-header">
+        <a href="index.html" class="brand">
+            SMART <span>FUTURE</span> ASSISTANT
+        </a>
+
+        <nav class="navigation">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-tag">WEBSITE INFORMATION</div>
+        <h1>Website <span>Disclaimer</span></h1>
+        <p>
+            Please read the following information carefully to understand
+            the purpose, limitations and conditions of using our platform.
+        </p>
+    </section>
+
+    <main class="page-container">
+
+        <div class="notice">
+            <div class="notice-icon">ⓘ</div>
+            <p>
+                <strong>Important Notice:</strong>
+                By accessing and using SMART FUTURE ASSISTANT,
+                you acknowledge that you have read and understood
+                the information provided on this page.
+            </p>
+        </div>
+
+        <div class="policy-card">
+
+            <section class="policy-section">
+                <div class="section-heading">
+                    <div class="section-number">01</div>
+                    <h2>Purpose of This Website</h2>
+                </div>
+                <p>
+                    SMART FUTURE ASSISTANT provides educational resources,
+                    learning materials and digital tools for general
+                    knowledge and learning purposes. The website is designed
+                    to make information easier to explore and understand.
+                </p>
+            </section>
+
+            <section class="policy-section">
+                <div class="section-heading">
+                    <div class="section-number">02</div>
+                    <h2>Accuracy of Information</h2>
+                </div>
+                <p>
+                    We make reasonable efforts to keep the information on
+                    this platform useful and accurate. However, we do not
+                    guarantee that every page or resource will always be
+                    complete, correct or updated. Users should verify
+                    important academic information with official textbooks,
+                    teachers and reliable sources.
+                </p>
+            </section>
+
+            <section class="policy-section">
+                <div class="section-heading">
+                    <div class="section-number">03</div>
+                    <h2>Educational Use Only</h2>
+                </div>
+                <p>
+                    The learning materials available here are intended
+                    to support education and independent study. They are
+                    not a replacement for classroom instruction, official
+                    academic guidance or prescribed study materials.
+                </p>
+            </section>
+
+            <section class="policy-section">
+                <div class="section-heading">
+                    <div class="section-number">04</div>
+                    <h2>Third-Party Websites</h2>
+                </div>
+                <p>
+                    Some pages may include links to external websites
+                    or services. These websites are operated independently.
+                    We are not responsible for their content, availability,
+                    security or privacy policies. Please review their
+                    respective terms before using them.
+                </p>
+            </section>
+
+            <section class="policy-section">
+                <div class="section-heading">
+                    <div class="section-number">05</div>
+                    <h2>Availability and Technical Issues</h2>
+                </div>
+                <p>
+                    We aim to maintain a smooth and accessible website.
+                    Nevertheless, temporary interruptions, technical errors,
+                    maintenance periods or unavailable features may occur.
+                    Continuous and uninterrupted access cannot be guaranteed.
+                </p>
+            </section>
+
+            <section class="policy-section">
+                <div class="section-heading">
+                    <div class="section-number">06</div>
+                    <h2>Advertisements and External Services</h2>
+                </div>
+                <p>
+                    The website may display advertisements or use third-party
+                    services. Such providers may apply their own terms,
+                    policies and practices. Any advertisement does not
+                    automatically represent an endorsement or recommendation
+                    by SMART FUTURE ASSISTANT.
+                </p>
+            </section>
+
+            <section class="policy-section">
+                <div class="section-heading">
+                    <div class="section-number">07</div>
+                    <h2>Limitation of Responsibility</h2>
+                </div>
+                <p>
+                    Visitors are responsible for how they interpret and
+                    use the information available on this platform.
+                    To the extent permitted by applicable law, SMART FUTURE
+                    ASSISTANT does not guarantee specific results from
+                    the use of its educational resources or tools.
+                </p>
+            </section>
+
+            <section class="policy-section">
+                <div class="section-heading">
+                    <div class="section-number">08</div>
+                    <h2>Updates to This Disclaimer</h2>
+                </div>
+                <p>
+                    This page may be revised when website features,
+                    services or applicable requirements change. Any
+                    updated version will be published on this page.
+                    Visitors are encouraged to review it periodically.
+                </p>
+            </section>
+
+            <section class="policy-section">
+                <div class="section-heading">
+                    <div class="section-number">09</div>
+                    <h2>Get in Touch</h2>
+                </div>
+                <p>
+                    If you have a question or need clarification regarding
+                    this Disclaimer, you can reach us through our
+                    <a href="contact.html">Contact Us page</a>.
+                </p>
+            </section>
+
+            <div class="site-details">
+                <h3>Website Details</h3>
+
+                <div class="detail-line">
+                    <span>Platform</span>
+                    <span>SMART FUTURE ASSISTANT</span>
+                </div>
+
+                <div class="detail-line">
+                    <span>Created By</span>
+                    <span>Abhinav</span>
+                </div>
+
+                <div class="detail-line">
+                    <span>Last Updated</span>
+                    <span>December 2026</span>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-brand">SMART FUTURE ASSISTANT</div>
+
+        <p>A platform for learning, discovery and a smarter future.</p>
+
+        <div class="footer-links">
+            <a href="index.html">Home</a>
+            <a href="about.html">About Us</a>
+            <a href="contact.html">Contact</a>
+            <a href="privacy.html">Privacy Policy</a>
+            <a href="terms.html">Terms & Conditions</a>
+        </div>
+
+        <p>© 2026 SMART FUTURE ASSISTANT. All rights reserved.</p>
+        <p>Designed by Abhinav</p>
+    </footer>
+
+</body>
+</html>
