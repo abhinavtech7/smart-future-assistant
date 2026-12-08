@@ -1,811 +1,439 @@
 
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Smart Education | SMART FUTURE ASSISTANT</title>
-
-    <meta name="description" content="Discover a smarter way to learn with SMART FUTURE ASSISTANT. Explore educational notes, chapter-wise learning resources and interactive practice questions.">
-
-    <meta name="keywords" content="smart education, study notes, learning, practice questions, education assistant">
-
-    <meta name="author" content="Abhinav">
-    <meta name="robots" content="index, follow">
-
-    <link rel="stylesheet" href="style.css">
-
-    <style>
-        :root {
-            --edu-green: #10b981;
-            --edu-blue: #2563eb;
-            --edu-dark: #10243b;
-            --edu-light: #f0fdf9;
-            --edu-muted: #64748b;
-        }
-
-        * {
-            box-sizing: border-box;
-        }
-
-        body {
-            margin: 0;
-            font-family: Inter, Arial, sans-serif;
-        }
-
-        .edu-page {
-            width: 100%;
-            overflow: hidden;
-        }
-
-        .edu-hero {
-            position: relative;
-            padding: 90px 7%;
-            text-align: center;
-            background:
-                radial-gradient(circle at 15% 20%, #10b98130, transparent 30%),
-                radial-gradient(circle at 85% 70%, #2563eb35, transparent 35%),
-                linear-gradient(135deg, #071b2d, #102d4b, #063b48);
-            color: white;
-        }
-
-        .edu-hero::before {
-            content: "";
-            position: absolute;
-            width: 300px;
-            height: 300px;
-            border: 1px solid #ffffff18;
-            border-radius: 50%;
-            top: -140px;
-            right: -80px;
-        }
-
-        .edu-hero-content {
-            position: relative;
-            max-width: 850px;
-            margin: auto;
-        }
-
-        .edu-tag {
-            display: inline-block;
-            padding: 10px 19px;
-            border: 1px solid #ffffff35;
-            border-radius: 30px;
-            background: #ffffff12;
-            color: #6ee7b7;
-            font-size: 13px;
-            font-weight: 700;
-            letter-spacing: 1px;
-        }
-
-        .edu-hero h1 {
-            margin: 25px 0 12px;
-            font-size: clamp(36px, 6vw, 65px);
-            font-weight: 900;
-            line-height: 1.1;
-        }
-
-        .edu-hero h1 span {
-            background: linear-gradient(90deg, #34d399, #60a5fa);
-            background-clip: text;
-            -webkit-background-clip: text;
-            color: transparent;
-        }
-
-        .edu-hero h2 {
-            font-size: clamp(19px, 3vw, 27px);
-            color: #dbeafe;
-            font-weight: 600;
-        }
-
-        .edu-hero p {
-            max-width: 650px;
-            margin: 20px auto;
-            color: #cbd5e1;
-            line-height: 1.8;
-            font-size: 16px;
-        }
-
-        .edu-robot {
-            width: 100px;
-            height: 100px;
-            display: grid;
-            place-items: center;
-            margin: auto;
-            border-radius: 28px;
-            background: linear-gradient(135deg, #10b981, #2563eb);
-            font-size: 52px;
-            box-shadow: 0 15px 45px #10b98135;
-            transform: rotate(-5deg);
-        }
-
-        .edu-creator {
-            display: inline-block;
-            margin-top: 15px;
-            padding: 10px 20px;
-            border-radius: 30px;
-            background: #ffffff12;
-            color: #d1fae5;
-            font-size: 14px;
-        }
-
-        .edu-content {
-            max-width: 1250px;
-            margin: auto;
-            padding: 65px 6%;
-        }
-
-        .edu-heading {
-            text-align: center;
-            margin-bottom: 35px;
-        }
-
-        .edu-heading small {
-            color: var(--edu-green);
-            font-weight: 800;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-        }
-
-        .edu-heading h2 {
-            margin: 12px 0;
-            font-size: clamp(27px, 4vw, 39px);
-            color: var(--edu-dark);
-        }
-
-        .edu-heading p {
-            color: var(--edu-muted);
-            line-height: 1.7;
-        }
-
-        .edu-selection {
-            padding: 35px;
-            border-radius: 25px;
-            background: linear-gradient(145deg, #ffffff, #f0fdf9);
-            border: 1px solid #dbeafe;
-            box-shadow: 0 18px 55px #0f172a0b;
-        }
-
-        .edu-selection-title {
-            margin-bottom: 28px;
-        }
-
-        .edu-selection-title h2 {
-            color: var(--edu-dark);
-            font-size: 25px;
-        }
-
-        .edu-selection-title p {
-            color: var(--edu-muted);
-        }
-
-        .form-grid {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 22px;
-        }
-
-        .form-group {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
-
-        .form-group label {
-            font-size: 14px;
-            font-weight: 800;
-            color: #1e3a5f;
-        }
-
-        .form-group select {
-            width: 100%;
-            min-height: 52px;
-            padding: 12px 15px;
-            border: 1px solid #cbd5e1;
-            border-radius: 12px;
-            background: white;
-            color: #1e293b;
-            font-size: 15px;
-            outline: none;
-            transition: 0.25s;
-        }
-
-        .form-group select:focus {
-            border-color: var(--edu-green);
-            box-shadow: 0 0 0 3px #10b98120;
-        }
-
-        #notesContainer {
-            margin-top: 30px;
-            padding: 25px;
-            border-radius: 18px;
-            background: white;
-            border: 1px solid #e2e8f0;
-            min-height: 130px;
-        }
-
-        #notesContainer h3 {
-            color: #0f766e;
-        }
-
-        #notesContainer p {
-            color: var(--edu-muted);
-            line-height: 1.7;
-        }
-
-        .practice-section {
-            margin: 25px 0;
-            padding: 25px;
-            border-radius: 18px;
-            background: linear-gradient(135deg, #effcf7, #eff6ff);
-        }
-
-        .practice-heading h2 {
-            color: #12334d;
-        }
-
-        .practice-heading p {
-            color: #64748b;
-        }
-
-        .practice-categories {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            margin: 20px 0;
-        }
-
-        .practice-categories button {
-            padding: 11px 17px;
-            border: 1px solid #dbeafe;
-            border-radius: 10px;
-            background: white;
-            color: #164e63;
-            font-weight: 700;
-            cursor: pointer;
-            transition: 0.25s;
-        }
-
-        .practice-categories button:hover {
-            background: #0f9f83;
-            color: white;
-            transform: translateY(-2px);
-        }
-
-        #allPracticeQuestions {
-            color: #334155;
-            line-height: 1.7;
-        }
-
-        .edu-features {
-            display: grid;
-            grid-template-columns: repeat(4, minmax(0, 1fr));
-            gap: 20px;
-        }
-
-        .edu-feature {
-            padding: 27px 22px;
-            border: 1px solid #e2e8f0;
-            border-radius: 20px;
-            background: white;
-            transition: 0.3s;
-            box-shadow: 0 12px 35px #0f172a08;
-        }
-
-        .edu-feature:hover {
-            transform: translateY(-7px);
-            border-color: #6ee7b7;
-            box-shadow: 0 18px 40px #0f172a12;
-        }
-
-        .edu-feature-icon {
-            width: 55px;
-            height: 55px;
-            display: grid;
-            place-items: center;
-            border-radius: 16px;
-            background: linear-gradient(135deg, #d1fae5, #dbeafe);
-            font-size: 27px;
-        }
-
-        .edu-feature h3 {
-            color: #102a43;
-            margin-top: 20px;
-        }
-
-        .edu-feature p {
-            color: #64748b;
-            font-size: 14px;
-            line-height: 1.7;
-        }
-
-        .edu-about {
-            padding: 45px;
-            border-radius: 25px;
-            text-align: center;
-            background: linear-gradient(120deg, #0f766e, #1d4ed8);
-            color: white;
-        }
-
-        .edu-about h2 {
-            font-size: 30px;
-        }
-
-        .edu-about p {
-            max-width: 800px;
-            margin: 20px auto;
-            color: #e0f2fe;
-            line-height: 1.9;
-        }
-
-        .edu-about h3 {
-            color: #a7f3d0;
-            font-size: 18px;
-        }
-
-        .edu-footer {
-            padding: 45px 6% 25px;
-            background: #071b2d;
-            color: white;
-            text-align: center;
-        }
-
-        .edu-footer-grid {
-            max-width: 1000px;
-            margin: auto;
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 25px;
-        }
-
-        .edu-footer-item span {
-            font-size: 28px;
-        }
-
-        .edu-footer-item p {
-            color: #cbd5e1;
-            line-height: 1.6;
-        }
-
-        .edu-footer-item strong {
-            color: #6ee7b7;
-        }
-
-        .edu-footer-message {
-            margin: 35px 0 20px;
-            color: #6ee7b7;
-            font-weight: 700;
-        }
-
-        .footer-copyright {
-            padding-top: 20px;
-            border-top: 1px solid #ffffff20;
-            color: #94a3b8;
-            font-size: 13px;
-            line-height: 1.8;
-        }
-
-        @media (max-width: 850px) {
-            .edu-features {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-            }
-        }
-
-        @media (max-width: 600px) {
-            .edu-hero {
-                padding: 65px 6%;
-            }
-
-            .edu-content {
-                padding: 45px 5%;
-            }
-
-            .edu-selection {
-                padding: 20px;
-            }
-
-            .form-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .edu-features {
-                grid-template-columns: 1fr;
-            }
-
-            .edu-about {
-                padding: 30px 20px;
-            }
-
-            .edu-footer-grid {
-                grid-template-columns: 1fr;
-                gap: 12px;
-            }
-
-            .practice-categories button {
-                flex: 1 1 40%;
-            }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Future | Education Portal</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+ font-family:Arial,sans-serif;
+ background:#080d1b;
+ color:#fff;
+}
+header{
+ padding:22px 7%;
+ background:#101a31;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ flex-wrap:wrap;
+ gap:15px;
+ border-bottom:1px solid #263858;
+}
+.logo{font-size:24px;font-weight:800;color:#55d6ff}
+.logo span{color:#fff}
+nav a{
+ color:#cbd5e1;text-decoration:none;
+ margin:8px;font-size:14px
+}
+.hero{
+ text-align:center;padding:55px 15px 35px;
+ background:linear-gradient(135deg,#101d3b,#172b50);
+}
+.hero h1{font-size:36px;margin-bottom:12px}
+.hero p{color:#b8c8e4;line-height:1.7}
+.container{max-width:1100px;margin:auto;padding:25px 16px}
+.panel{
+ background:#111d35;border:1px solid #293d60;
+ padding:24px;border-radius:16px;margin-bottom:22px;
+}
+.panel h2{margin-bottom:18px;color:#60d8ff}
+.select-grid{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+ gap:15px
+}
+label{display:block;color:#b9c9e5;margin-bottom:8px;font-size:14px}
+select{
+ width:100%;padding:13px;border-radius:9px;
+ border:1px solid #3a5279;background:#0b1428;
+ color:white;font-size:15px;outline:none
+}
+button{
+ border:0;padding:12px 18px;border-radius:9px;
+ background:#12b8e8;color:#06101e;
+ font-weight:bold;cursor:pointer;margin:5px
+}
+button:hover{background:#70e1ff}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.tab{
+ background:#1b2b49;color:#dbeafe;
+ border:1px solid #344968
+}
+.tab.active{background:#12b8e8;color:#07111e}
+.content{
+ background:#0b152a;border:1px solid #263b5d;
+ border-radius:12px;padding:22px;min-height:220px;
+ line-height:1.8;color:#dbe7fa
+}
+.content h3{color:#62d9ff;margin:8px 0 12px}
+.content p{margin:8px 0}
+.content ul{padding-left:22px}
+.content li{margin:7px 0}
+.question{
+ padding:14px;margin:12px 0;
+ border:1px solid #304666;border-radius:10px
+}
+.answer{color:#70e1a4;margin-top:8px}
+footer{
+ text-align:center;padding:25px;
+ background:#101a31;color:#9eb0ce;margin-top:35px
+}
+.small{color:#91a8cb;font-size:13px;margin-top:12px}
+@media(max-width:600px){
+ .hero h1{font-size:27px}
+ header{justify-content:center}
+ nav{text-align:center}
+}
+</style>
 </head>
 
 <body>
 
-    <div class="edu-page">
-
-        <!-- MAIN HEADER -->
-
-        <header class="main-header">
-
-            <a href="index.html" class="logo-area">
-
-                <div class="logo-earth">🌍</div>
-
-                <div class="logo-text">
-                    <h1>SMART <span>FUTURE</span></h1>
-                    <p>AI Powered Learning Experience</p>
-                </div>
-
-            </a>
-
-            <nav class="main-nav">
-
-                <a href="index.html">🏠 Home</a>
-                <a href="education.html" class="active">📘 Education</a>
-                <a href="eco.html">🌱 Eco Assistant</a>
-                <a href="calculator.html">🧮 Calculator</a>
-
-                <div class="more-menu">
-
-                    <button class="more-button" type="button">
-                        ▦ More ⌄
-                    </button>
-
-                    <div class="more-dropdown">
-                        <a href="language.html">🌐 Language World</a>
-                        <a href="career.html">🎯 Career Guide</a>
-                        <a href="planner.html">📅 Daily Planner</a>
-                        <a href="knowledge.html">💡 Knowledge Hub</a>
-                        <a href="innovation.html">🚀 Innovation Zone</a>
-                    </div>
-
-                </div>
-
-            </nav>
-
-            <div class="header-actions">
-
-                <select class="language-menu" aria-label="Website language">
-                    <option value="en">🌐 EN</option>
-                    <option value="hi">🌐 HI</option>
-                </select>
-
-                <button id="themeToggle" class="theme-button"
-                    type="button" aria-label="Toggle theme">
-                    ☀️ 🌙
-                </button>
-
-                <a href="signin.html" class="profile-button"
-                    aria-label="Sign in">👤</a>
-
-            </div>
-
-        </header>
-
-
-        <!-- HERO -->
-
-        <section class="edu-hero">
-
-            <div class="edu-hero-content">
-
-                <div class="edu-robot">🤖</div>
-
-                <div class="edu-tag">
-                    THE FUTURE OF LEARNING
-                </div>
-
-                <h1>
-                    Learn Smarter.
-                    <span>Grow Faster.</span>
-                </h1>
-
-                <h2>Your Personal Smart Education Space</h2>
-
-                <p>
-                    Discover knowledge, explore educational resources
-                    and strengthen your concepts with a smarter
-                    learning experience.
-                </p>
-
-                <div class="edu-creator">
-                    ✦ Created By Abhinav
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- LEARNING DASHBOARD -->
-
-        <main>
-
-            <section class="edu-content">
-
-                <div class="edu-heading">
-                    <small>Learning Dashboard</small>
-                    <h2>Build Your Knowledge</h2>
-                    <p>
-                        Select your learning options and explore
-                        available educational resources.
-                    </p>
-                </div>
-
-                <div class="edu-selection">
-
-                    <div class="edu-selection-title">
-                        <h2>📚 Find Your Study Material</h2>
-                        <p>
-                            Choose a class, subject and chapter
-                            to get started.
-                        </p>
-                    </div>
-
-                    <div class="form-grid">
-
-                        <div class="form-group">
-                            <label for="classSelect">
-                                🎒 Your Class
-                            </label>
-
-                            <select id="classSelect">
-                                <option value="">Choose Class</option>
-                            </select>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="subjectSelect">
-                                📘 Your Subject
-                            </label>
-
-                            <select id="subjectSelect">
-                                <option value="">Choose Subject</option>
-                            </select>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="chapterSelect">
-                                📑 Select Chapter
-                            </label>
-
-                            <select id="chapterSelect">
-                                <option value="">Choose Chapter</option>
-                            </select>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="languageSelect">
-                                🌐 Preferred Language
-                            </label>
-
-                            <select id="languageSelect">
-                                <option value="both">English + Hindi</option>
-                                <option value="english">English</option>
-                                <option value="hindi">Hindi</option>
-                            </select>
-                        </div>
-
-                    </div>
-
-                    <!-- NOTES AND PRACTICE -->
-
-                    <div id="notesContainer">
-
-                        <section class="practice-section" id="practiceSection">
-
-                            <div class="practice-heading">
-                                <h2>🧠 Interactive Practice Zone</h2>
-                                <p>
-                                    Challenge your understanding
-                                    with different question formats.
-                                </p>
-                            </div>
-
-                            <div class="practice-categories">
-
-                                <button type="button"
-                                    onclick="filterPractice('MCQ')">
-                                    🟦 MCQ
-                                </button>
-
-                                <button type="button"
-                                    onclick="filterPractice('Very Short')">
-                                    🟢 Very Short
-                                </button>
-
-                                <button type="button"
-                                    onclick="filterPractice('Short')">
-                                    🟡 Short Answer
-                                </button>
-
-                                <button type="button"
-                                    onclick="filterPractice('Long')">
-                                    🔴 Long Answer
-                                </button>
-
-                                <button type="button"
-                                    onclick="filterPractice('HOTS')">
-                                    🔥 HOTS
-                                </button>
-
-                                <button type="button"
-                                    onclick="filterPractice('All')">
-                                    📚 All Questions
-                                </button>
-
-                            </div>
-
-                            <div id="allPracticeQuestions">
-                                <p>
-                                    Select your class, subject and chapter
-                                    to explore practice questions.
-                                </p>
-                            </div>
-
-                        </section>
-
-                        <h3>Welcome to Smart Learning!</h3>
-
-                        <p>
-                            Your study resources will appear here
-                            after selecting the required options.
-                        </p>
-
-                    </div>
-
-                </div>
-
-            </section>
-
-
-            <!-- LEARNING ADVANTAGES -->
-
-            <section class="edu-content">
-
-                <div class="edu-heading">
-                    <small>Explore Possibilities</small>
-                    <h2>Designed for Better Learning</h2>
-                    <p>
-                        Make every learning session more meaningful.
-                    </p>
-                </div>
-
-                <div class="edu-features">
-
-                    <article class="edu-feature">
-                        <div class="edu-feature-icon">📖</div>
-                        <h3>Chapter Resources</h3>
-                        <p>
-                            Explore organized study material
-                            and understand important concepts.
-                        </p>
-                    </article>
-
-                    <article class="edu-feature">
-                        <div class="edu-feature-icon">📝</div>
-                        <h3>Practice & Test</h3>
-                        <p>
-                            Improve your understanding with
-                            different types of practice questions.
-                        </p>
-                    </article>
-
-                    <article class="edu-feature">
-                        <div class="edu-feature-icon">🎯</div>
-                        <h3>Focused Learning</h3>
-                        <p>
-                            Follow your subjects and chapters
-                            through a structured learning experience.
-                        </p>
-                    </article>
-
-                    <article class="edu-feature">
-                        <div class="edu-feature-icon">💡</div>
-                        <h3>Concept Clarity</h3>
-                        <p>
-                            Build knowledge through simple
-                            explanations and regular practice.
-                        </p>
-                    </article>
-
-                </div>
-
-            </section>
-
-
-            <!-- ABOUT -->
-
-            <section class="edu-content">
-
-                <div class="edu-about">
-
-                    <h2>Education Meets Innovation</h2>
-
-                    <p>
-                        SMART FUTURE ASSISTANT aims to make
-                        digital learning more accessible,
-                        organized and engaging. Explore available
-                        educational resources and take the next
-                        step in your learning journey.
-                    </p>
-
-                    <h3>Learn • Explore • Practice • Progress</h3>
-
-                </div>
-
-            </section>
-
-        </main>
-
-
-        <!-- FOOTER -->
-
-        <footer class="edu-footer">
-
-            <div class="edu-footer-grid">
-
-                <div class="edu-footer-item">
-                    <span>📊</span>
-                    <p>
-                        <strong>Smart Learning</strong><br>
-                        Knowledge Through Practice
-                    </p>
-                </div>
-
-                <div class="edu-footer-item">
-                    <span>🌱</span>
-                    <p>
-                        <strong>Go Green</strong><br>
-                        Learn for a Better Future
-                    </p>
-                </div>
-
-                <div class="edu-footer-item">
-                    <span>♾️</span>
-                    <p>
-                        <strong>Infinite Possibilities</strong><br>
-                        Keep Exploring
-                    </p>
-                </div>
-
-            </div>
-
-            <div class="edu-footer-message">
-                🌍 Building a Smarter Digital Future
-            </div>
-
-            <div class="footer-copyright">
-
-                © <span id="currentYear">2026</span>
-                SMART FUTURE ASSISTANT
-
-                <br>
-
-                Created By Abhinav | All Rights Reserved
-
-            </div>
-
-        </footer>
-
-    </div>
-
-
-    <!-- JAVASCRIPT -->
-
-    <script src="notes.js"></script>
-    <script src="script.js"></script>
+<header>
+ <div class="logo">SMART <span>FUTURE</span></div>
+ <nav>
+  <a href="index.html">Home</a>
+  <a href="education.html">Education</a>
+  <a href="about.html">About</a>
+  <a href="contact.html">Contact</a>
+ </nav>
+</header>
+
+<section class="hero">
+ <h1>Smart Education Portal</h1>
+ <p>Learn Better • Practice Smarter • Achieve More</p>
+</section>
+
+<main class="container">
+
+<section class="panel">
+ <h2>Choose Your Study Material</h2>
+
+ <div class="select-grid">
+  <div>
+   <label>Select Class</label>
+   <select id="classSelect">
+    <option value="">Choose Class</option>
+   </select>
+  </div>
+
+  <div>
+   <label>Select Subject</label>
+   <select id="subjectSelect" disabled>
+    <option value="">Choose Subject</option>
+   </select>
+  </div>
+
+  <div>
+   <label>Select Chapter</label>
+   <select id="chapterSelect" disabled>
+    <option value="">Choose Chapter</option>
+   </select>
+  </div>
+ </div>
+
+ <p class="small" id="selectionStatus">Select your class, subject and chapter to continue.</p>
+</section>
+
+<section class="panel">
+ <h2 id="chapterHeading">Your Learning Dashboard</h2>
+
+ <div class="tabs">
+  <button class="tab active" onclick="showTab('notes',this)">Notes</button>
+  <button class="tab" onclick="showTab('questions',this)">Important Questions</button>
+  <button class="tab" onclick="showTab('mcq',this)">MCQ Quiz</button>
+  <button class="tab" onclick="showTab('explanation',this)">Explanation</button>
+  <button class="tab" onclick="showTab('practice',this)">Practice</button>
+  <button class="tab" onclick="showTab('revision',this)">Quick Revision</button>
+ </div>
+
+ <div class="content" id="studyContent">
+  <h3>Welcome to Smart Learning!</h3>
+  <p>Choose your class, subject and chapter above. Your selected study material will appear here.</p>
+ </div>
+</section>
+
+</main>
+
+<footer>
+ <p>© 2026 SMART FUTURE ASSISTANT</p>
+ <p>Created by Abhinav | Learn • Explore • Grow</p>
+</footer>
+
+<script>
+const curriculum = {
+ "1": {
+  "Mathematics":["Numbers","Addition","Subtraction","Shapes"],
+  "English":["Alphabet","Words","Sentences"],
+  "EVS":["My Family","My Body","Plants","Animals"]
+ },
+ "2": {
+  "Mathematics":["Numbers","Addition and Subtraction","Shapes","Measurement"],
+  "English":["Nouns","Sentences","Reading"],
+  "EVS":["Family","Food","Water","Our Neighbourhood"]
+ },
+ "3": {
+  "Mathematics":["Numbers","Addition","Multiplication","Division","Fractions"],
+  "English":["Nouns","Pronouns","Verbs","Comprehension"],
+  "EVS":["Plants","Animals","Water","Our Environment"]
+ },
+ "4": {
+  "Mathematics":["Large Numbers","Multiplication","Division","Fractions","Geometry"],
+  "English":["Grammar","Tenses","Vocabulary","Comprehension"],
+  "EVS":["Our Body","Plants","Animals","Natural Resources"]
+ },
+ "5": {
+  "Mathematics":["Numbers","Factors and Multiples","Fractions","Decimals","Geometry"],
+  "English":["Nouns","Pronouns","Tenses","Writing Skills"],
+  "EVS":["Super Senses","Food","Water","Travel","Environment"]
+ },
+ "6": {
+  "Mathematics":["Knowing Our Numbers","Whole Numbers","Playing with Numbers","Basic Geometry","Fractions"],
+  "Science":["Food","Components of Food","Fibre to Fabric","Sorting Materials","Living Organisms"],
+  "English":["Grammar","Prose","Poetry","Writing"],
+  "Social Science":["History","Geography","Civics"]
+ },
+ "7": {
+  "Mathematics":["Integers","Fractions and Decimals","Data Handling","Simple Equations","Lines and Angles"],
+  "Science":["Nutrition in Plants","Nutrition in Animals","Heat","Acids Bases and Salts","Physical and Chemical Changes"],
+  "English":["Grammar","Prose","Poetry","Writing"],
+  "Social Science":["History","Geography","Civics"]
+ },
+ "8": {
+  "Mathematics":["Rational Numbers","Linear Equations","Understanding Quadrilaterals","Data Handling","Squares and Square Roots"],
+  "Science":["Crop Production","Microorganisms","Synthetic Fibres","Materials","Cell Structure"],
+  "English":["Grammar","Prose","Poetry","Writing"],
+  "Social Science":["History","Geography","Civics"]
+ },
+ "9": {
+  "Mathematics":["Number Systems","Polynomials","Coordinate Geometry","Linear Equations in Two Variables","Lines and Angles","Triangles","Quadrilaterals","Circles","Heron's Formula","Surface Areas and Volumes","Statistics"],
+  "Science":["Matter in Our Surroundings","Is Matter Around Us Pure","Atoms and Molecules","Structure of the Atom","The Fundamental Unit of Life","Tissues","Motion","Force and Laws of Motion","Gravitation","Work and Energy","Sound","Improvement in Food Resources"],
+  "English":["Literature","Reading","Writing","Grammar"],
+  "Social Science":["The French Revolution","Socialism in Europe","Nazism","India Size and Location","Physical Features of India","Drainage","Climate","Democratic Politics","Constitutional Design","Electoral Politics","Working of Institutions","Poverty","Food Security"]
+ },
+ "10": {
+  "Mathematics":["Real Numbers","Polynomials","Pair of Linear Equations","Quadratic Equations","Arithmetic Progressions","Triangles","Coordinate Geometry","Introduction to Trigonometry","Circles","Areas Related to Circles","Surface Areas and Volumes","Statistics","Probability"],
+  "Science":["Chemical Reactions","Acids Bases and Salts","Metals and Non-metals","Carbon Compounds","Life Processes","Control and Coordination","Reproduction","Heredity","Light","Human Eye","Electricity","Magnetic Effects","Environment"],
+  "English":["Literature","Reading","Writing","Grammar"],
+  "Social Science":["History","Geography","Political Science","Economics"]
+ },
+ "11": {
+  "Physics":["Physical World","Units and Measurements","Motion in a Straight Line","Motion in a Plane","Laws of Motion","Work Energy and Power"],
+  "Chemistry":["Basic Concepts","Structure of Atom","Classification of Elements","Chemical Bonding","Thermodynamics"],
+  "Biology":["The Living World","Biological Classification","Plant Kingdom","Animal Kingdom","Cell","Biomolecules"],
+  "Mathematics":["Sets","Relations and Functions","Trigonometry","Complex Numbers","Sequences and Series"]
+ },
+ "12": {
+  "Physics":["Electric Charges and Fields","Electrostatic Potential","Current Electricity","Moving Charges","Magnetism","Electromagnetic Induction","Alternating Current","Optics"],
+  "Chemistry":["Solutions","Electrochemistry","Chemical Kinetics","d and f Block Elements","Coordination Compounds"],
+  "Biology":["Reproduction","Genetics","Evolution","Human Health","Biotechnology","Ecology"],
+  "Mathematics":["Relations and Functions","Inverse Trigonometry","Matrices","Determinants","Continuity","Differentiation","Integrals","Probability"]
+ }
+};
+
+const classSelect=document.getElementById("classSelect");
+const subjectSelect=document.getElementById("subjectSelect");
+const chapterSelect=document.getElementById("chapterSelect");
+const studyContent=document.getElementById("studyContent");
+const chapterHeading=document.getElementById("chapterHeading");
+const selectionStatus=document.getElementById("selectionStatus");
+
+let currentTab="notes";
+
+for(let i=1;i<=12;i++){
+ const option=document.createElement("option");
+ option.value=i;
+ option.textContent="Class "+i;
+ classSelect.appendChild(option);
+}
+
+classSelect.addEventListener("change",()=>{
+ subjectSelect.innerHTML='<option value="">Choose Subject</option>';
+ chapterSelect.innerHTML='<option value="">Choose Chapter</option>';
+ chapterSelect.disabled=true;
+ subjectSelect.disabled=true;
+ if(!classSelect.value)return;
+
+ const subjects=curriculum[classSelect.value];
+ Object.keys(subjects).forEach(subject=>{
+  const option=document.createElement("option");
+  option.value=subject;
+  option.textContent=subject;
+  subjectSelect.appendChild(option);
+ });
+ subjectSelect.disabled=false;
+ selectionStatus.textContent="Now select your subject.";
+ resetContent();
+});
+
+subjectSelect.addEventListener("change",()=>{
+ chapterSelect.innerHTML='<option value="">Choose Chapter</option>';
+ chapterSelect.disabled=true;
+ if(!subjectSelect.value)return;
+
+ const chapters=curriculum[classSelect.value][subjectSelect.value];
+ chapters.forEach((chapter,index)=>{
+  const option=document.createElement("option");
+  option.value=chapter;
+  option.textContent=(index+1)+". "+chapter;
+  chapterSelect.appendChild(option);
+ });
+ chapterSelect.disabled=false;
+ selectionStatus.textContent="Now select your chapter.";
+ resetContent();
+});
+
+chapterSelect.addEventListener("change",()=>{
+ if(!chapterSelect.value)return;
+ chapterHeading.textContent=chapterSelect.value;
+ selectionStatus.textContent="Selected: Class "+classSelect.value+" • "+subjectSelect.value+" • "+chapterSelect.value;
+ renderContent();
+});
+
+function resetContent(){
+ chapterHeading.textContent="Your Learning Dashboard";
+ studyContent.innerHTML="<h3>Select a Chapter</h3><p>Choose a chapter to explore its study material.</p>";
+}
+
+function showTab(tab,button){
+ currentTab=tab;
+ document.querySelectorAll(".tab").forEach(b=>b.classList.remove("active"));
+ button.classList.add("active");
+ renderContent();
+}
+
+function renderContent(){
+ const cls=classSelect.value;
+ const subject=subjectSelect.value;
+ const chapter=chapterSelect.value;
+
+ if(!cls||!subject||!chapter){
+  resetContent();
+  return;
+ }
+
+ const key=cls+"|"+subject+"|"+chapter;
+
+ // Verified chapter content can be added in this database.
+ const content=chapterContent[key];
+
+ if(content && content[currentTab]){
+  studyContent.innerHTML=content[currentTab];
+ }else{
+  studyContent.innerHTML=`
+   <h3>${tabTitle(currentTab)} – ${chapter}</h3>
+   <p>Chapter selected: <b>${chapter}</b></p>
+   <p>Class: ${cls} | Subject: ${subject}</p>
+   <p>Detailed chapter material is not yet added to this chapter.</p>
+   <p>Please add the chapter's verified NCERT/CBSE content to the chapterContent database.</p>
+  `;
+ }
+}
+
+function tabTitle(tab){
+ const names={
+  notes:"Chapter Notes",
+  questions:"Important Questions",
+  mcq:"MCQ Quiz",
+  explanation:"Chapter Explanation",
+  practice:"Practice Questions",
+  revision:"Quick Revision"
+ };
+ return names[tab]||"Study Material";
+}
+
+// Sample verified learning content: Class 9 Science – Motion.
+const chapterContent={
+ "9|Science|Motion":{
+  notes:`
+   <h3>Motion – Chapter Notes</h3>
+   <p><b>Motion:</b> An object is said to be in motion when its position changes with time with respect to a reference point.</p>
+   <p><b>Distance:</b> The total length of the actual path travelled by an object.</p>
+   <p><b>Displacement:</b> The shortest straight-line distance between the initial and final positions in a specified direction.</p>
+   <p><b>Speed:</b> Distance travelled per unit time.</p>
+   <p><b>Velocity:</b> Displacement per unit time in a specified direction.</p>
+   <p><b>Acceleration:</b> Rate of change of velocity with time.</p>
+   <h3>Important Formulae</h3>
+   <ul>
+    <li>Speed = Distance / Time</li>
+    <li>Velocity = Displacement / Time</li>
+    <li>Acceleration = (v - u) / t</li>
+    <li>v = u + at</li>
+    <li>s = ut + ½at²</li>
+    <li>v² = u² + 2as</li>
+   </ul>
+  `,
+  questions:`
+   <h3>Important Questions</h3>
+   <div class="question"><b>1. Define speed.</b><p>Speed is the distance travelled by an object per unit time.</p></div>
+   <div class="question"><b>2. What is acceleration?</b><p>Acceleration is the rate of change of velocity with time.</p></div>
+   <div class="question"><b>3. Differentiate between distance and displacement.</b><p>Distance is the actual path length, whereas displacement is the shortest straight-line change in position with direction.</p></div>
+  `,
+  mcq:`
+   <h3>MCQ Quiz</h3>
+   <div class="question">
+    <b>1. SI unit of speed is:</b><br>
+    <label><input type="radio" name="q1" value="a"> km/h</label>
+    <label><input type="radio" name="q1" value="b"> m/s</label>
+    <label><input type="radio" name="q1" value="c"> m</label>
+    <button onclick="checkAnswer('q1','b','result1')">Check Answer</button>
+    <p id="result1"></p>
+   </div>
+   <div class="question">
+    <b>2. Slope of a velocity-time graph represents:</b><br>
+    <label><input type="radio" name="q2" value="a"> Distance</label>
+    <label><input type="radio" name="q2" value="b"> Acceleration</label>
+    <label><input type="radio" name="q2" value="c"> Speed</label>
+    <button onclick="checkAnswer('q2','b','result2')">Check Answer</button>
+    <p id="result2"></p>
+   </div>
+  `,
+  explanation:`
+   <h3>Easy Explanation</h3>
+   <p>Motion tells us how an object's position changes with time.</p>
+   <p>For example, when a car moves from one place to another, its position changes. We can describe this motion using distance, displacement, speed, velocity and acceleration.</p>
+   <p>Speed tells us how fast an object moves, while velocity also includes direction.</p>
+  `,
+  practice:`
+   <h3>Practice Questions</h3>
+   <div class="question">1. A car travels 100 m in 5 seconds. Calculate its speed.</div>
+   <div class="question">2. An object changes its velocity from 10 m/s to 30 m/s in 5 seconds. Find acceleration.</div>
+   <div class="question">3. Can displacement be zero even when distance is not zero? Explain.</div>
+  `,
+  revision:`
+   <h3>Quick Revision</h3>
+   <ul>
+    <li>Distance is a scalar quantity.</li>
+    <li>Displacement is a vector quantity.</li>
+    <li>Speed = Distance / Time.</li>
+    <li>Velocity = Displacement / Time.</li>
+    <li>Acceleration = Change in velocity / Time.</li>
+    <li>Slope of a distance-time graph gives speed.</li>
+    <li>Slope of a velocity-time graph gives acceleration.</li>
+   </ul>
+  `
+ }
+};
+
+function checkAnswer(question,correct,resultId){
+ const selected=document.querySelector('input[name="'+question+'"]:checked');
+ const result=document.getElementById(resultId);
+ if(!selected){
+  result.textContent="Please select an answer first.";
+  return;
+ }
+ if(selected.value===correct){
+  result.textContent="Correct answer!";
+  result.style.color="#70e1a4";
+ }else{
+  result.textContent="Incorrect. Try again!";
+  result.style.color="#ff9a9a";
+ }
+}
+</script>
 
 </body>
 </html>
