@@ -1,0 +1,239 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Education Portal | Smart Future Assistant</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+    font-family:Arial,sans-serif;
+    background:linear-gradient(135deg,#07152f,#102b55,#07152f);
+    color:white;min-height:100vh;padding:25px;
+}
+header{text-align:center;padding:25px 10px}
+header h1{font-size:30px;color:#55d9ff}
+header p{color:#b8c9e9;margin-top:10px}
+.container{
+    max-width:850px;margin:25px auto;
+    background:#ffffff10;border:1px solid #ffffff25;
+    border-radius:22px;padding:30px;
+    box-shadow:0 15px 45px #0005;
+}
+h2{text-align:center;margin-bottom:25px}
+.field{margin-bottom:22px}
+label{display:block;margin-bottom:9px;font-weight:bold;color:#8de5ff}
+select{
+    width:100%;padding:15px;border-radius:12px;
+    border:1px solid #4a83b8;background:#102747;
+    color:white;font-size:16px;outline:none;
+}
+select:disabled{opacity:.5}
+button{
+    width:100%;padding:15px;border:0;border-radius:12px;
+    background:linear-gradient(90deg,#00c6ff,#0072ff);
+    color:white;font-size:17px;font-weight:bold;
+    cursor:pointer;margin-top:12px;
+}
+button:hover{opacity:.85}
+.result{
+    display:none;margin-top:25px;padding:20px;
+    border-radius:15px;background:#00bcd420;
+    border:1px solid #42dfff;
+}
+.result h3{color:#6ee7ff;margin-bottom:12px}
+footer{text-align:center;color:#91a8ca;margin-top:30px;font-size:13px}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>SMART FUTURE ASSISTANT</h1>
+    <p>Your Personal Learning Destination</p>
+</header>
+
+<div class="container">
+    <h2>📚 Smart Education Portal</h2>
+
+    <div class="field">
+        <label for="classSelect">Choose Your Class</label>
+        <select id="classSelect">
+            <option value="">-- Select Class --</option>
+            <option value="1">Class 1</option>
+            <option value="2">Class 2</option>
+            <option value="3">Class 3</option>
+            <option value="4">Class 4</option>
+            <option value="5">Class 5</option>
+            <option value="6">Class 6</option>
+            <option value="7">Class 7</option>
+            <option value="8">Class 8</option>
+            <option value="9">Class 9</option>
+            <option value="10">Class 10</option>
+            <option value="11">Class 11</option>
+            <option value="12">Class 12</option>
+        </select>
+    </div>
+
+    <div class="field">
+        <label for="subjectSelect">Choose Subject</label>
+        <select id="subjectSelect" disabled>
+            <option value="">-- Select Subject --</option>
+        </select>
+    </div>
+
+    <div class="field">
+        <label for="chapterSelect">Choose Chapter</label>
+        <select id="chapterSelect" disabled>
+            <option value="">-- Select Chapter --</option>
+        </select>
+    </div>
+
+    <button onclick="showChapter()">OPEN CHAPTER</button>
+
+    <div class="result" id="result">
+        <h3>Selected Learning Path</h3>
+        <p id="selectedInfo"></p>
+        <p style="margin-top:12px;color:#b8d9ff">
+            Chapter selection successful! Add your chapter notes and learning content here.
+        </p>
+    </div>
+</div>
+
+<footer>© 2026 SMART FUTURE ASSISTANT | Created by Abhinav</footer>
+
+<script>
+const syllabus = {
+    "1": {
+        "English": ["Alphabet", "Words", "Sentences"],
+        "Mathematics": ["Numbers", "Addition", "Subtraction"],
+        "EVS": ["My Family", "Plants", "Animals"]
+    },
+    "2": {
+        "English": ["Reading", "Grammar", "Writing"],
+        "Mathematics": ["Numbers", "Addition", "Shapes"],
+        "EVS": ["Our Body", "Food", "Water"]
+    },
+    "3": {
+        "English": ["Stories", "Grammar", "Poems"],
+        "Mathematics": ["Numbers", "Multiplication", "Division"],
+        "EVS": ["Plants", "Animals", "Our Environment"]
+    },
+    "4": {
+        "English": ["Prose", "Poetry", "Grammar"],
+        "Mathematics": ["Large Numbers", "Fractions", "Geometry"],
+        "EVS": ["Family", "Travel", "Nature"]
+    },
+    "5": {
+        "English": ["Reading", "Writing", "Grammar"],
+        "Mathematics": ["Numbers", "Fractions", "Measurement"],
+        "EVS": ["Plants", "Animals", "Earth"]
+    },
+    "6": {
+        "Mathematics": ["Knowing Our Numbers", "Whole Numbers", "Basic Geometry"],
+        "Science": ["Food", "Components of Food", "Fibre to Fabric"],
+        "English": ["Prose", "Poetry", "Grammar"],
+        "Social Science": ["History", "Geography", "Civics"]
+    },
+    "7": {
+        "Mathematics": ["Integers", "Fractions", "Simple Equations"],
+        "Science": ["Nutrition in Plants", "Nutrition in Animals", "Heat"],
+        "English": ["Prose", "Poetry", "Grammar"],
+        "Social Science": ["History", "Geography", "Civics"]
+    },
+    "8": {
+        "Mathematics": ["Rational Numbers", "Linear Equations", "Squares and Square Roots"],
+        "Science": ["Crop Production", "Microorganisms", "Coal and Petroleum"],
+        "English": ["Prose", "Poetry", "Grammar"],
+        "Social Science": ["History", "Geography", "Civics"]
+    },
+    "9": {
+        "Mathematics": ["Number Systems", "Polynomials", "Coordinate Geometry", "Linear Equations in Two Variables", "Introduction to Euclid's Geometry", "Lines and Angles", "Triangles", "Quadrilaterals", "Circles", "Heron's Formula", "Surface Areas and Volumes", "Statistics"],
+        "Science": ["Matter in Our Surroundings", "Is Matter Around Us Pure?", "Atoms and Molecules", "Structure of the Atom", "The Fundamental Unit of Life", "Tissues", "Motion", "Force and Laws of Motion", "Gravitation", "Work and Energy", "Sound", "Improvement in Food Resources"],
+        "English": ["How I Taught My Grandmother to Read", "A Dog Named Duke", "The Man Who Knew Too Much", "Keeping It from Harold", "Best Seller", "The Brook", "The Road Not Taken"],
+        "Social Science": ["The French Revolution", "Socialism in Europe", "Nazism", "India Size and Location", "Physical Features of India", "Drainage", "Climate", "Democracy", "Constitutional Design", "Electoral Politics"]
+    },
+    "10": {
+        "Mathematics": ["Real Numbers", "Polynomials", "Pair of Linear Equations", "Quadratic Equations", "Arithmetic Progressions"],
+        "Science": ["Chemical Reactions", "Acids Bases and Salts", "Metals and Non-metals", "Life Processes", "Light", "Electricity"],
+        "English": ["Prose", "Poetry", "Grammar"],
+        "Social Science": ["History", "Geography", "Political Science", "Economics"]
+    },
+    "11": {
+        "Physics": ["Units and Measurements", "Motion in a Straight Line", "Laws of Motion"],
+        "Chemistry": ["Some Basic Concepts", "Structure of Atom", "Chemical Bonding"],
+        "Biology": ["The Living World", "Biological Classification", "Plant Kingdom"],
+        "Mathematics": ["Sets", "Relations and Functions", "Trigonometry"]
+    },
+    "12": {
+        "Physics": ["Electric Charges and Fields", "Electrostatic Potential", "Current Electricity"],
+        "Chemistry": ["Solutions", "Electrochemistry", "Chemical Kinetics"],
+        "Biology": ["Sexual Reproduction", "Genetics", "Evolution"],
+        "Mathematics": ["Relations and Functions", "Matrices", "Determinants"]
+    }
+};
+
+const classSelect = document.getElementById("classSelect");
+const subjectSelect = document.getElementById("subjectSelect");
+const chapterSelect = document.getElementById("chapterSelect");
+
+classSelect.addEventListener("change", function() {
+    subjectSelect.innerHTML = '<option value="">-- Select Subject --</option>';
+    chapterSelect.innerHTML = '<option value="">-- Select Chapter --</option>';
+    chapterSelect.disabled = true;
+    document.getElementById("result").style.display = "none";
+
+    const subjects = syllabus[this.value];
+
+    if (!subjects) {
+        subjectSelect.disabled = true;
+        return;
+    }
+
+    Object.keys(subjects).forEach(subject => {
+        const option = document.createElement("option");
+        option.value = subject;
+        option.textContent = subject;
+        subjectSelect.appendChild(option);
+    });
+
+    subjectSelect.disabled = false;
+});
+
+subjectSelect.addEventListener("change", function() {
+    chapterSelect.innerHTML = '<option value="">-- Select Chapter --</option>';
+    document.getElementById("result").style.display = "none";
+
+    const chapters = syllabus[classSelect.value]?.[this.value] || [];
+
+    chapters.forEach(chapter => {
+        const option = document.createElement("option");
+        option.value = chapter;
+        option.textContent = chapter;
+        chapterSelect.appendChild(option);
+    });
+
+    chapterSelect.disabled = chapters.length === 0;
+});
+
+function showChapter() {
+    const className = classSelect.value;
+    const subject = subjectSelect.value;
+    const chapter = chapterSelect.value;
+
+    if (!className || !subject || !chapter) {
+        alert("Please select Class, Subject and Chapter first!");
+        return;
+    }
+
+    document.getElementById("selectedInfo").textContent =
+        "Class " + className + " → " + subject + " → " + chapter;
+
+    document.getElementById("result").style.display = "block";
+}
+</script>
+
+</body>
+</html>
